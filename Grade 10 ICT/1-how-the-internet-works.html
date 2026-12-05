@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>1 · How the Internet works — Grade 10 ICT</title>
+<link rel="stylesheet" href="assets/style.css"></head><body>
+<header class="top" style="--accent:#0b3954"><div class="crumb"><a href="index.html">Ismaail-School · Grade 10 ICT</a> · Concept 1 of 7</div>
+<h1>How the Internet works</h1><p>Before you can explain an Internet problem, you need a picture of the Internet itself.</p></header>
+<main style="--accent:#0b3954">
+
+<section class="card idea"><span class="tag">Hook</span><h2>Your message goes under the sea</h2>
+<p>When you send a photo to a cousin in another continent, it almost never goes through space. It usually travels through glass cables as thin as a garden hose lying on the ocean floor. Satellites carry only a small share of international traffic.</p>
+<p><b>The idea in one line:</b> the Internet is a <b>network of networks</b>. Millions of separate networks (your home Wi-Fi, your school, a phone company, a data centre) agree to pass each other's messages along.</p></section>
+
+<section class="card"><h2>Animation: follow one message</h2>
+<p>Press the button. Your message is chopped into small numbered pieces called <b>packets</b>. Each packet finds its own way and they are put back in order at the end.</p>
+<svg id="net" viewBox="0 0 760 300" role="img" aria-label="A message travelling from a phone through a router, an undersea cable and a data centre to a friend's laptop">
+  <rect x="0" y="0" width="760" height="300" rx="14" fill="#eaf3f7"/>
+  <path d="M250 210 Q380 290 510 210 L510 300 L250 300Z" fill="#b9d6e6"/>
+  <text x="380" y="285" text-anchor="middle" font-size="14" fill="#0b3954">ocean</text>
+  <g id="links" stroke="#0b3954" stroke-width="3" fill="none">
+    <path id="L0" d="M70 150 L170 150"/>
+    <path id="L1" d="M170 150 L250 200"/>
+    <path id="L2" class="flow" d="M250 200 Q380 275 510 200"/>
+    <path id="L2b" stroke="#7a4412" stroke-dasharray="4 6" d="M250 200 Q380 60 510 200"/>
+    <path id="L3" d="M510 200 L600 150"/>
+    <path id="L4" d="M600 150 L700 150"/>
+  </g>
+  <g font-size="13" text-anchor="middle" fill="#1d1d26">
+    <rect x="48" y="118" width="44" height="64" rx="8" fill="#0b3954"/><rect x="54" y="126" width="32" height="42" fill="#cfe6f5"/><text x="70" y="204">Your phone</text>
+    <circle cx="170" cy="150" r="22" fill="#04505a"/><path d="M158 150h24M170 138v24" stroke="#fff" stroke-width="3"/><text x="170" y="196">Wi-Fi router</text>
+    <rect x="228" y="182" width="44" height="34" rx="6" fill="#2f5a1c"/><text x="232" y="234" text-anchor="end">Internet provider</text>
+    <rect x="488" y="182" width="44" height="34" rx="6" fill="#2f5a1c"/><text x="528" y="234" text-anchor="start">Provider abroad</text>
+    <rect x="576" y="118" width="48" height="64" rx="6" fill="#3f3266"/><path d="M584 134h32M584 150h32M584 166h32" stroke="#fff" stroke-width="3"/><text x="600" y="204">Data centre</text>
+    <rect x="672" y="128" width="56" height="38" rx="5" fill="#0b3954"/><rect x="664" y="168" width="72" height="8" rx="3" fill="#4a4a5a"/><text x="700" y="204">Your cousin</text>
+    <text x="380" y="262" fill="#0b3954" font-weight="700">undersea fibre cable</text>
+    <text x="380" y="92" fill="#7a4412">backup route</text>
+  </g>
+  <g id="pk"></g>
+  <text id="msgA" x="20" y="34" font-size="17" font-weight="700" fill="#0b3954">Message: “Eid Mubarak!”</text>
+  <text id="msgB" x="740" y="34" font-size="17" font-weight="700" fill="#2f5a1c" text-anchor="end"></text>
+</svg>
+<div class="row"><button id="send">Send the message</button><button id="cut" class="ghost">Cut the main cable, then send</button><span id="say"></span></div>
+<ol class="steps" id="steps">
+  <li>The message is split into small numbered <b>packets</b>.</li>
+  <li>Each packet carries the address it is going to (an <b>IP address</b>, like a postal address for a device).</li>
+  <li><b>Routers</b> pass each packet to the next network. If one road is blocked, they pick another.</li>
+  <li>At the far end the packets are put back in order. A missing packet is asked for again.</li>
+</ol></section>
+
+<section class="card"><h2>Words you must be able to say in your own words</h2>
+<table><tr><th>Word</th><th>Plain meaning</th><th>Everyday picture</th></tr>
+<tr><td><b>Internet</b></td><td>The worldwide network of networks: the cables, routers and rules.</td><td>The road system</td></tr>
+<tr><td><b>World Wide Web</b></td><td>Websites and pages you reach <i>using</i> the Internet.</td><td>Shops along the roads</td></tr>
+<tr><td><b>Packet</b></td><td>A small numbered piece of a message.</td><td>One page of a letter posted in its own envelope</td></tr>
+<tr><td><b>IP address</b></td><td>The number that identifies a device on the network.</td><td>House address</td></tr>
+<tr><td><b>Router</b></td><td>A device that decides where each packet goes next.</td><td>A traffic officer at a junction</td></tr>
+<tr><td><b>Server</b></td><td>A computer that stores things and answers requests.</td><td>A librarian who fetches the book you ask for</td></tr>
+<tr><td><b>ISP</b></td><td>Internet Service Provider: the company that connects you.</td><td>The slip road onto the motorway</td></tr></table>
+<div class="trap"><b>Trap:</b> "the Internet" and "the Web" are not the same thing. Email, video calls and online games use the Internet without being websites. Where the road picture breaks: real roads carry a car in one piece, but the Internet carries your message in many pieces by different routes.</div></section>
+
+<section class="card"><h2>Why this makes the Internet a <i>global</i> challenge</h2>
+<div class="cols">
+<div class="mini"><h3>No single owner</h3><p>Nobody owns the whole thing. So no single government or company can fix a problem alone.</p></div>
+<div class="mini"><h3>No borders</h3><p>A scam email written in one country lands in another in less than a second.</p></div>
+<div class="mini"><h3>Not everyone is on it</h3><p>Cables and towers cost money. Places with fewer of them are left behind.</p></div>
+<div class="mini"><h3>Anyone can publish</h3><p>Great for sharing knowledge. Also great for sharing rumours.</p></div></div>
+<p>Those four facts lead straight to the three challenges your project can choose from: the <b>digital divide</b>, <b>cybersecurity</b> and <b>misinformation</b>.</p>
+<div data-story="1"></div></section>
+
+<section class="card"><h2>Try it now (60 seconds)</h2><div id="quiz"></div><p id="score" class="big" style="font-size:20px"></p>
+<div data-recap="1"></div></section>
+
+<footer class="nav"><a href="index.html">← Contents</a><a href="2-digital-divide.html">2 · The digital divide →</a></footer>
+</main>
+<script src="assets/common.js"></script>
+<script>
+const P={L0:$('#L0'),L1:$('#L1'),L2:$('#L2'),L2b:$('#L2b'),L3:$('#L3'),L4:$('#L4')};
+let cut=false,busy=false;
+function along(path,t){const p=path.getPointAtLength(path.getTotalLength()*t);return p;}
+async function hop(dot,path,ms){await tween(ms,e=>{const p=along(path,e);dot.setAttribute('transform',`translate(${p.x},${p.y})`);});}
+function step(i){$$('#steps li').forEach((li,k)=>{li.classList.toggle('on',k===i);if(k<i)li.classList.add('done');});}
+async function send(){
+  if(busy)return;busy=true;$('#msgB').textContent='';$('#pk').innerHTML='';$$('#steps li').forEach(li=>li.className='');
+  step(0);$('#say').textContent='Splitting into 4 packets…';
+  const cols=['#8f3520','#3f3266','#7a4412','#2f5a1c'];
+  const dots=cols.map((c,i)=>{const g=svgEl('g',{transform:'translate(70,150)'},$('#pk'));svgEl('circle',{r:11,fill:c,stroke:'#fff','stroke-width':2},g);const t=svgEl('text',{y:4,'text-anchor':'middle','font-size':12,fill:'#fff','font-weight':700},g);t.textContent=i+1;return g;});
+  await sleep(700);step(1);$('#say').textContent='Each packet is labelled with the destination address.';await sleep(900);step(2);
+  $('#say').textContent=cut?'Main cable is down — routers switch to the backup route.':'Routers pass each packet along. Packet 3 takes the backup route.';
+  await Promise.all(dots.map(async(d,i)=>{await sleep(i*260);await hop(d,P.L0,500);await hop(d,P.L1,450);
+    const sea=(cut||i===2)?P.L2b:P.L2;await hop(d,sea,(cut||i===2)?1500:1000);await hop(d,P.L3,450);await hop(d,P.L4,500);}));
+  step(3);$('#say').textContent='Packets reassembled in order 1-2-3-4.';$('#msgB').textContent='Received: “Eid Mubarak!”';
+  $$('#steps li').forEach(li=>li.classList.add('done'));busy=false;
+}
+$('#send').onclick=()=>{cut=false;P.L2.style.opacity=1;send();};
+$('#cut').onclick=()=>{cut=true;P.L2.style.opacity=.15;send();};
+renderQuiz($('#quiz'),[
+ {q:'Which sentence is correct?',opts:['The Web and the Internet are the same thing.','The Web is one service that runs on the Internet.','The Internet runs on the Web.'],a:1,why:'The Internet is the network (the roads). The Web is one thing you can do on it (the shops).'},
+ {q:'A cable is cut and your video call still works. Why?',opts:['Routers send packets by another route.','Packets wait until the cable is repaired.','Video calls do not use cables.'],a:0,why:'Routers choose a path for every packet, so traffic flows around a break.'},
+ {q:'Why can one country not solve an Internet problem alone?',opts:['Because the Internet is too slow.','Because the Internet has no single owner and crosses every border.','Because only companies use it.'],a:1,why:'It is a network of many separately owned networks in every country.'}
+],$('#score'));
+</script></body></html>

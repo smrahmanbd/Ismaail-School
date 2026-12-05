@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>2 · The digital divide — Grade 10 ICT</title>
+<link rel="stylesheet" href="assets/style.css">
+<style>#people circle{transition:fill .5s}</style></head><body>
+<header class="top" style="background:#04505a"><div class="crumb"><a href="index.html">Ismaail-School · Grade 10 ICT</a> · Concept 2 of 7</div>
+<h1>Challenge A: The digital divide</h1><p>The gap between people who can use the Internet well and people who cannot.</p></header>
+<main style="--accent:#04505a">
+
+<section class="card idea"><span class="tag">Hook</span><h2>If the world were 100 people…</h2>
+<p>Press the button and guess first: how many of the 100 have <b>never been online this year</b>?</p>
+<svg id="people" viewBox="0 0 640 250" role="img" aria-label="A grid of 100 people; 74 turn teal for online and 26 turn rust for offline"></svg>
+<div class="row"><button id="reveal">Reveal</button><span id="ptext" class="big" style="font-size:20px"></span></div>
+<p class="src">Source: ITU, <i>Facts and Figures 2025</i>: about 6 billion people online and 2.2 billion offline.</p></section>
+
+<section class="card"><h2>Simple calculation: turn big numbers into a percentage</h2>
+<p>Reports give huge numbers. Your audience understands percentages better. Do it by hand once.</p>
+<ol class="steps" id="calc">
+ <li class="done"><b>Find the whole.</b> Online + offline = 6.0 billion + 2.2 billion = <b>8.2 billion</b> people.</li>
+ <li class="done"><b>Part ÷ whole.</b> Offline share = 2.2 ÷ 8.2 = <b>0.268</b>.</li>
+ <li class="done"><b>× 100.</b> 0.268 × 100 = <b>26.8%</b>, so "about 27%" or "roughly 1 person in 4".</li>
+ <li class="done"><b>Check.</b> Online share = 6.0 ÷ 8.2 = 73.2%. And 73.2 + 26.8 = 100. ✔</li></ol>
+<div class="hint"><b>Say it two ways:</b> "2.2 billion people" sounds big. "One in every four humans" is the line people remember.</div></section>
+
+<section class="card"><h2>Animation: the divide is not one gap, it is several</h2>
+<p>Pick a comparison. Each pair of bars shows the share of that group who use the Internet.</p>
+<div class="chips" id="chips"></div>
+<svg id="bars" style="margin-top:12px"></svg>
+<p id="gap" class="big" style="font-size:20px"></p>
+<div class="trap"><b>Trap: "percent" vs "percentage points".</b> Urban 85% and rural 58% differ by 85 − 58 = <b>27 percentage points</b>. Do not say "27 percent less". (As a ratio, 58 ÷ 85 = 0.68, so rural use is about 32% lower.)</div>
+<p class="src">Source: ITU, <i>Facts and Figures 2025</i> (global estimates).</p></section>
+
+<section class="card"><h2>Causes → impacts → solutions</h2>
+<p>Your rubric asks for exactly these three. Think of four locked doors between a person and the Internet. Click a door.</p>
+<div class="chips" id="doors"></div>
+<div class="cols" style="margin-top:12px">
+ <div class="mini"><h3>Cause</h3><p id="dc"></p></div>
+ <div class="mini"><h3>Impact on real people</h3><p id="di"></p></div>
+ <div class="mini"><h3>Possible solution</h3><p id="ds"></p></div></div>
+<div class="hint"><b>Coverage is not use.</b> ITU reports that mobile broadband signal now reaches about 96% of people, yet only about 74% are online. So for most offline people the tower is already there. Price, skills and usefulness are the doors still locked.</div>
+<div data-story="2"></div></section>
+
+<section class="card"><h2>Ideas for your project</h2>
+<ul><li><b>Documentary:</b> "A school day with and without Internet": compare two students' days.</li>
+<li><b>Debate motion:</b> "Internet access should be treated as a basic human right."</li>
+<li><b>Action plan:</b> a device-donation and digital-skills club run by your class for a local community.</li></ul>
+<p>Good research questions: <i>Who is offline in my region and why? What did the pandemic show about students without devices? Which solution gives the most benefit for the least cost?</i></p></section>
+
+<section class="card"><h2>Try it now</h2><div id="quiz"></div><p id="score" class="big" style="font-size:20px"></p><div data-recap="2"></div>
+<h3>Sources to cite</h3><ul class="src"><li>International Telecommunication Union (2025). <i>Measuring digital development: Facts and Figures 2025</i>. <a href="https://www.itu.int/itu-d/reports/statistics/facts-figures-2025/">itu.int/itu-d/reports/statistics/facts-figures-2025</a></li></ul></section>
+
+<footer class="nav"><a href="1-how-the-internet-works.html">← 1 · How the Internet works</a><a href="3-cybersecurity.html">3 · Cybersecurity →</a></footer>
+</main>
+<script src="assets/common.js"></script>
+<script>
+// 100 people grid
+const pg=$('#people');const ppl=[];
+for(let i=0;i<100;i++){const x=20+(i%20)*31,y=30+Math.floor(i/20)*44;const g=svgEl('g',{},pg);
+  ppl.push([svgEl('circle',{cx:x,cy:y,r:8,fill:'#b8b6ad'},g),svgEl('rect',{x:x-8,y:y+10,width:16,height:20,rx:6,fill:'#b8b6ad'},g)]);}
+$('#reveal').onclick=async()=>{for(let i=0;i<100;i++){const c=i<74?COLORS.teal:COLORS.rust;ppl[i].forEach(e=>e.setAttribute('fill',c));if(!reduceMotion&&i%4===0)await sleep(40);}
+  $('#ptext').innerHTML='<span style="color:#04505a">74 online</span> · <span style="color:#8f3520">26 offline</span>';};
+// comparisons
+const SETS={
+ 'City vs countryside':[['Urban areas',85,COLORS.teal],['Rural areas',58,COLORS.rust]],
+ 'Men vs women':[['Men',77,COLORS.teal],['Women',71,COLORS.rust]],
+ 'Young vs everyone else':[['Age 15–24',82,COLORS.teal],['Rest of population',72,COLORS.rust]],
+ 'Signal vs actual use':[['Covered by mobile broadband',96,COLORS.teal],['Actually using the Internet',74,COLORS.rust]]};
+Object.keys(SETS).forEach((k,i)=>{const b=document.createElement('button');b.className='chip'+(i?'':' sel');b.textContent=k;b.onclick=()=>{$$('#chips .chip').forEach(c=>c.classList.remove('sel'));b.classList.add('sel');draw(k);};$('#chips').appendChild(b);});
+function draw(k){const r=SETS[k];barChart($('#bars'),r.map(x=>({label:x[0],value:x[1],color:x[2]})));$('#gap').textContent=`Gap: ${r[0][1]} − ${r[1][1]} = ${r[0][1]-r[1][1]} percentage points`;}
+draw('City vs countryside');
+// doors
+const DOORS={
+ 'Door 1: No connection':['No cable, tower or electricity reaches the area, or the signal is too weak for video.','A village clinic cannot use online records; students cannot join online lessons.','Shared community Wi-Fi, satellite links, government funds for rural networks.'],
+ 'Door 2: Too expensive':['Data plans and devices cost a large part of a family\'s income.','Five children share one phone; homework is done late at night or not at all.','Cheaper data plans for students, refurbished-device programmes, free access to education sites.'],
+ 'Door 3: No skills':['People have never been taught to search, judge a website or stay safe.','Older people cannot use online government or banking services and are easier to scam.','Digital-skills lessons in schools and libraries; students teaching grandparents.'],
+ 'Door 4: Nothing useful':['Little content in the local language, or people do not see why it matters to them.','A farmer who could check crop prices online never tries.','Local-language content and services that solve real local problems.']};
+Object.keys(DOORS).forEach((k,i)=>{const b=document.createElement('button');b.className='chip'+(i?'':' sel');b.textContent=k;b.onclick=()=>{$$('#doors .chip').forEach(c=>c.classList.remove('sel'));b.classList.add('sel');door(k);};$('#doors').appendChild(b);});
+function door(k){$('#dc').textContent=DOORS[k][0];$('#di').textContent=DOORS[k][1];$('#ds').textContent=DOORS[k][2];}
+door('Door 1: No connection');
+renderQuiz($('#quiz'),[
+ {q:'About what share of the world\'s people were offline in 2025?',opts:['About 1 in 10','About 1 in 4','About 1 in 2'],a:1,why:'2.2 billion of 8.2 billion is 26.8%.'},
+ {q:'Urban use is 85% and rural use is 58%. The gap is…',opts:['27 percent','27 percentage points','143 percent'],a:1,why:'Subtracting two percentages gives percentage points.'},
+ {q:'A town has full 4G signal but many families are still offline. Which cause is LEAST likely?',opts:['Data is too expensive','People lack digital skills','There is no network coverage'],a:2,why:'The signal is there, so the locked doors are cost, skills or usefulness.'},
+ {q:'Which is the strongest sentence for your script?',opts:['"Lots of people do not have Internet."','"In 2025 about 2.2 billion people, one in four, were still offline (ITU, 2025)."','"Everyone knows the Internet is unfair."'],a:1,why:'It has a number, a comparison and a named source. That is what the "Content & Research" row rewards.'}
+],$('#score'));
+</script></body></html>

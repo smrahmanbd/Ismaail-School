@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>7 · Rubric & final quiz — Grade 10 ICT</title>
+<link rel="stylesheet" href="assets/style.css">
+<style>#rub td button{padding:6px 12px;margin:2px;background:#fff;color:var(--ink);border:1.5px solid var(--line)}#rub td button.sel{background:var(--accent);color:#fff;border-color:var(--accent)}</style></head><body>
+<header class="top" style="background:#5a2f38"><div class="crumb"><a href="index.html">Ismaail-School · Grade 10 ICT</a> · Concept 7 of 7</div>
+<h1>The rubric, and your final quiz</h1><p>Know exactly how you will be marked, then mark yourself before your teacher does.</p></header>
+<main style="--accent:#5a2f38">
+
+<section class="card idea"><span class="tag">Hook</span><h2>The rubric is the answer sheet, handed out in advance</h2>
+<p>Seven things are marked. Each gets 1 to 4. So the top score is 7 × 4 = <b>28</b>. Only one of the seven is about how good your slides look. Three of them are about your thinking.</p>
+<div data-story="7"></div></section>
+
+<section class="card"><h2>Score your own project</h2>
+<p>Be honest. Click the level that matches your work today. The tip shows what to do to climb one level.</p>
+<table id="rub"><tr><th style="width:24%">Criterion</th><th>What "Excellent (4)" looks like</th><th style="width:26%">Your level</th></tr></table>
+<svg id="gauge" viewBox="0 0 640 70" style="margin-top:12px" role="img" aria-label="Score gauge out of 28"><rect x="0" y="20" width="640" height="26" rx="10" fill="#eeece5"/><rect id="gbar" x="0" y="20" width="0" height="26" rx="10" fill="#5a2f38"/><text id="gtxt" x="0" y="64" font-size="15" font-weight="700" fill="#1d1d26"></text></svg>
+<div id="tips" class="hint"></div>
+<div class="trap"><b>Simple calculation.</b> Five rows at "Good" and two rows at "Satisfactory": 5 × 3 + 2 × 2 = 19 out of 28, and 19 ÷ 28 = 68%. Lifting just those two weak rows to "Good" gives 21 ÷ 28 = 75%. Fix your weakest rows first; that is where the cheapest marks are.</div></section>
+
+<section class="card"><h2>What separates a 3 from a 4</h2>
+<table><tr><th>Good (3) sounds like…</th><th>Excellent (4) sounds like…</th></tr>
+<tr><td>"Many people are offline."</td><td>"2.2 billion people, about one in four, were offline in 2025 (ITU)."</td></tr>
+<tr><td>"Phishing is a big problem."</td><td>"Phishing was the most-reported crime type to the FBI in 2025. It works because it targets people, not machines, so training matters more than software."</td></tr>
+<tr><td>"We should teach people."</td><td>"We will run a 5-minute demo in assembly in week 2 and measure the change with a before-and-after quiz."</td></tr>
+<tr><td>Each member presents their own part.</td><td>Members refer to each other: "As Sara's chart showed…"</td></tr></table></section>
+
+<section class="card"><h2>Final quiz: 15 questions on everything</h2>
+<p><b>Warm-up</b> 1–5 · <b>Core</b> 6–12 · <b>Challenge</b> 13–15. Aim for 12 or more.</p>
+<div id="quiz"></div><p id="score" class="big" style="font-size:20px"></p>
+<table><tr><th>If you missed…</th><th>Reread</th></tr><tr><td>Q1, Q6</td><td><a href="1-how-the-internet-works.html">1 · How the Internet works</a></td></tr><tr><td>Q2, Q7, Q13</td><td><a href="2-digital-divide.html">2 · Digital divide</a></td></tr><tr><td>Q3, Q8, Q14</td><td><a href="3-cybersecurity.html">3 · Cybersecurity</a></td></tr><tr><td>Q4, Q9</td><td><a href="4-misinformation.html">4 · Misinformation</a></td></tr><tr><td>Q10, Q15</td><td><a href="5-choose-your-output.html">5 · Choose your output</a></td></tr><tr><td>Q5, Q11</td><td><a href="6-roles-and-research.html">6 · Roles & research</a></td></tr><tr><td>Q12</td><td>This page</td></tr></table>
+<div data-recap="7"></div>
+<h3>Teach it to a younger student (10 minutes)</h3>
+<p>Explain one challenge to someone aged about 12 <b>without</b> using these words: <i>digital, cyber, data, online, network</i>. If you can do that, you understand it.</p></section>
+
+<footer class="nav"><a href="6-roles-and-research.html">← 6 · Roles & research</a><a href="index.html">Contents →</a></footer>
+</main>
+<script src="assets/common.js"></script>
+<script>
+const RUB=[
+ ['Content & Research','Deep, accurate, well-documented research from reliable sources.','Add two more top-rung sources and cite every number.'],
+ ['Critical Thinking & Analysis','Strong analysis of causes, impacts AND solutions, each backed by evidence.','For every claim ask "why?" and "so what?", then add the evidence.'],
+ ['Organization & Structure','Clear introduction, body and conclusion; roles fit together smoothly.','Write one linking sentence between every two parts.'],
+ ['Creativity & Media Use','Engaging visuals or video that make the message stronger.','Replace one text slide with a chart, map or short clip.'],
+ ['Team Collaboration & Roles','Every member contributes and every role is clearly done.','List who did what on the last slide; give the quietest member a clear part.'],
+ ['Presentation & Communication','Clear, confident, engaging delivery; real interaction with the audience.','Rehearse twice with a timer; open with a question to the audience.'],
+ ['Impact & Relevance','Strong link to a global Internet challenge; meaningful and focused on solutions.','End with one specific action the audience can take this week.']];
+const lv=RUB.map(()=>0);
+RUB.forEach((r,i)=>{const tr=document.createElement('tr');tr.innerHTML=`<td><b>${r[0]}</b></td><td>${r[1]}</td><td></td>`;[1,2,3,4].forEach(n=>{const b=document.createElement('button');b.type='button';b.textContent=n;b.setAttribute('aria-label',`${r[0]}: level ${n}`);b.onclick=()=>{lv[i]=n;$$('button',tr).forEach(x=>x.classList.remove('sel'));b.classList.add('sel');upd();};tr.lastChild.appendChild(b);});$('#rub').appendChild(tr);});
+let shown=0;function upd(){const tot=lv.reduce((a,b)=>a+b,0),from=shown;tween(500,e=>{const v=from+(tot-from)*e;$('#gbar').setAttribute('width',640*v/28);$('#gtxt').textContent=`${Math.round(v)} / 28  (${Math.round(v/28*100)}%)`;});shown=tot;
+  const weak=RUB.map((r,i)=>[lv[i],r]).filter(x=>x[0]>0&&x[0]<4).sort((a,b)=>a[0]-b[0]).slice(0,3);
+  $('#tips').innerHTML=lv.includes(0)?'Score all seven rows to see your total and tips.':(weak.length?'<b>Climb one level:</b><ul>'+weak.map(w=>`<li><b>${w[1][0]}</b> (now ${w[0]}): ${w[1][2]}</li>`).join('')+'</ul>':'<b>28 out of 28.</b> Now ask another group to score you and compare.');}
+upd();
+renderQuiz($('#quiz'),[
+ {q:'The Internet is best described as…',opts:['One giant computer','A network of networks','A company'],a:1,why:'Millions of separately owned networks that agree to pass each other\'s packets.'},
+ {q:'The "digital divide" is the gap between…',opts:['Fast and slow computers','People who can use the Internet well and people who cannot','Old and new websites'],a:1,why:'It covers connection, cost, skills and useful content.'},
+ {q:'A fake message that tricks you into giving a password is called…',opts:['Phishing','Ransomware','A data breach'],a:0,why:'Bait on a hook: the victim hands over the key.'},
+ {q:'False information spread on purpose to cause harm is…',opts:['Misinformation','Disinformation','Malinformation'],a:1,why:'Dis = dishonest. Mis = mistake.'},
+ {q:'Which role turns the facts into graphs and infographics?',opts:['Writer','Data Analyst','Presenter'],a:1,why:'The Data Analyst organises information into visual evidence.'},
+ {q:'Why does a message still arrive when one cable is broken?',opts:['It is sent again by post','Routers choose another path for the packets','It waits for the repair'],a:1,why:'Routing around damage is built into how packets travel.'},
+ {q:'6.0 billion people are online and 2.2 billion are offline. The offline share is about…',opts:['17%','27%','37%'],a:1,why:'2.2 ÷ (6.0 + 2.2) = 2.2 ÷ 8.2 = 26.8%.'},
+ {q:'Reported losses rose from $16.6 bn to $20.9 bn. The rise is about…',opts:['4%','26%','126%'],a:1,why:'(20.9 − 16.6) ÷ 16.6 = 0.259.'},
+ {q:'In the four checking moves, what comes right after "Stop"?',opts:['Share it','Look at the source','Report the account'],a:1,why:'Stop → look at the source → find better coverage → trace it back.'},
+ {q:'A documentary narration of 8 minutes needs roughly…',opts:['300 words','1,000 words','5,000 words'],a:1,why:'About 130 words a minute × 8 ≈ 1,040.'},
+ {q:'Which is the weakest source for a statistic?',opts:['A government statistics office','A peer-reviewed journal','An anonymous social media post'],a:2,why:'No author, no date, no evidence: the bottom rung.'},
+ {q:'Your project scores 3 on five rows and 2 on two rows. Total?',opts:['17 / 28','19 / 28','21 / 28'],a:1,why:'5 × 3 + 2 × 2 = 19.'},
+ {q:'96% of people live within mobile broadband coverage but only about 74% use the Internet. The best conclusion is…',opts:['Building more towers is the main solution','Cost, skills and usefulness matter more than coverage for most offline people','The statistics must be wrong'],a:1,why:'The signal already reaches most offline people, so other doors are locked.'},
+ {q:'A debater says: "FBI data proves cybercrime cost the whole world $20.9 bn in 2025." The flaw is…',opts:['The number is too small to matter','The data covers only crimes reported to one US agency','The FBI does not study cybercrime'],a:1,why:'It is a floor, not a world total. Good analysis states what the data covers.'},
+ {q:'Which conclusion would score highest for "Impact & Relevance"?',opts:['"Thank you for listening."','"The Internet has good and bad sides."','"Tonight, show one older relative the four checking moves. Here is the one-page checklist."'],a:2,why:'Solution-focused, specific and something the audience can actually do.'}
+],$('#score'));
+</script></body></html>

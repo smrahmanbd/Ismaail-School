@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>4 · Misinformation — Grade 10 ICT</title>
+<link rel="stylesheet" href="assets/style.css"></head><body>
+<header class="top" style="background:#3f3266"><div class="crumb"><a href="index.html">Ismaail-School · Grade 10 ICT</a> · Concept 4 of 7</div>
+<h1>Challenge C: Misinformation</h1><p>False or misleading information that spreads online, and why it travels so well.</p></header>
+<main style="--accent:#3f3266">
+
+<section class="card idea"><span class="tag">Hook</span><h2>A lie can be six times faster than the truth</h2>
+<p>Researchers at MIT studied about 126,000 news stories shared on Twitter over eleven years. False stories were <b>70% more likely to be reshared</b> than true ones, and true stories took about <b>six times longer</b> to reach 1,500 people. The main spreaders were not robots. They were ordinary people.</p>
+<p><b>The idea in one line:</b> online, the stories that travel furthest are the ones that make us feel something, and false stories can be designed to do that.</p></section>
+
+<section class="card"><h2>Three words people mix up</h2>
+<table><tr><th>Word</th><th>Is it false?</th><th>Meant to harm?</th><th>Example (invented)</th></tr>
+<tr><td><b>Misinformation</b></td><td>Yes</td><td>No, an honest mistake</td><td>Your aunt forwards "drinking hot water cures flu" because she believes it.</td></tr>
+<tr><td><b>Disinformation</b></td><td>Yes</td><td>Yes, on purpose</td><td>A fake account invents a quote from a minister to cause anger.</td></tr>
+<tr><td><b>Malinformation</b></td><td>No, it is true</td><td>Yes</td><td>Someone posts a classmate's private address to embarrass them.</td></tr></table>
+<div class="trap"><b>Trap:</b> the difference between mis- and dis- is <b>intention</b>, not how false it is. Memory picture: <b>mis</b>information is a <b>mis</b>take; <b>dis</b>information is <b>dis</b>honest.</div>
+<p><b>Deepfake:</b> a video, picture or voice made by AI so that a real person seems to say or do something they never did.</p></section>
+
+<section class="card"><h2>Animation: the race between a true post and a false post</h2>
+<p>Each dot is a person. Lines are friendships. Each round, everyone who has the post may share it with each friend. Set how tempting each post is to share, then press Start. The numbers are illustrative, not measured.</p>
+<div class="row"><div class="grow"><label>Calm true post: chance a friend reshares <b id="tv">12</b>%</label><input type="range" id="tp" min="5" max="60" value="12"></div>
+<div class="grow"><label>Shocking false post: chance a friend reshares <b id="fv">34</b>%</label><input type="range" id="fp" min="5" max="60" value="34"></div></div>
+<div class="row" style="align-items:flex-start;margin-top:8px">
+ <div class="grow"><svg id="netT" viewBox="0 0 320 240" role="img" aria-label="Network showing spread of the true post"></svg><p id="cT" class="big" style="font-size:19px;color:#04505a"></p></div>
+ <div class="grow"><svg id="netF" viewBox="0 0 320 240" role="img" aria-label="Network showing spread of the false post"></svg><p id="cF" class="big" style="font-size:19px;color:#8f3520"></p></div></div>
+<div class="row"><button id="go">Start the race</button><button id="fc" class="ghost">Add a fact-check label to the false post (halves resharing)</button></div>
+<div class="hint"><b>What to notice:</b> a small difference in "how tempting to share" becomes a huge difference in reach after a few rounds, because sharing multiplies. That is why slowing people down even a little (a label, a "read before you share" prompt) can matter.</div></section>
+
+<section class="card"><h2>Why it spreads: causes → impacts → solutions</h2>
+<div class="cols">
+<div class="mini"><h3>Causes</h3><ul><li>Surprise and anger make us share before thinking.</li><li>Feeds are sorted by what gets reactions, not by what is true.</li><li>We mostly follow people who agree with us, so nobody corrects it.</li><li>AI makes fake text, pictures and voices cheap.</li></ul></div>
+<div class="mini"><h3>Impacts</h3><ul><li>Health: people skip real treatment.</li><li>Safety: rumours have led to panic and violence.</li><li>Trust: people stop believing true news too.</li><li>Money: fake investment "tips".</li></ul></div>
+<div class="mini"><h3>Solutions</h3><ul><li>You: check before sharing.</li><li>Schools: teach media literacy.</li><li>Platforms: labels, slower forwarding.</li><li>Fact-checkers and reliable journalism.</li></ul></div></div>
+<div data-story="4"></div></section>
+
+<section class="card"><h2>The four moves: check any post in under a minute</h2>
+<ol class="steps">
+<li class="done"><b>Stop.</b> Notice your feeling. Strong emotion is a signal to slow down.</li>
+<li class="done"><b>Look at the source.</b> Who posted it? Open a new tab and search what others say about them.</li>
+<li class="done"><b>Find better coverage.</b> Do trusted news sites or official bodies report the same thing?</li>
+<li class="done"><b>Trace it back.</b> Find the original photo, quote or study. Is it old? Cut short? From somewhere else?</li></ol>
+<p class="src">These four moves are known as the SIFT method, by digital-literacy researcher Mike Caulfield.</p>
+<h3>Game: share or check?</h3><p>All posts below are invented.</p><div id="game"></div><p id="gs" class="big" style="font-size:20px"></p></section>
+
+<section class="card"><h2>Ideas for your project</h2>
+<ul><li><b>Documentary:</b> "The life of a rumour": follow one false story from first post to correction.</li>
+<li><b>Debate motion:</b> "Social media companies should be legally responsible for false content on their platforms."</li>
+<li><b>Action plan:</b> a "Check before you share" pledge with a one-page checklist for family chat groups.</li></ul></section>
+
+<section class="card"><h2>Try it now</h2><div id="quiz"></div><p id="score" class="big" style="font-size:20px"></p><div data-recap="4"></div>
+<h3>Sources to cite</h3><ul class="src">
+<li>Vosoughi, S., Roy, D., &amp; Aral, S. (2018). The spread of true and false news online. <i>Science</i>, 359(6380), 1146–1151. <a href="https://doi.org/10.1126/science.aap9559">doi.org/10.1126/science.aap9559</a></li>
+<li>World Economic Forum (2026). <i>Global Risks Report 2026</i>: misinformation and disinformation ranked 2nd among risks for the next two years. <a href="https://www.weforum.org/publications/global-risks-report-2026/digest/">weforum.org</a></li></ul></section>
+
+<footer class="nav"><a href="3-cybersecurity.html">← 3 · Cybersecurity</a><a href="5-choose-your-output.html">5 · Choose your output →</a></footer>
+</main>
+<script src="assets/common.js"></script>
+<script>
+// fixed pseudo-random network so both panels match
+let seed=7;const rnd=()=>{seed=(seed*16807)%2147483647;return seed/2147483647;};
+const N=70,pts=[];for(let i=0;i<N;i++)pts.push([14+rnd()*292,14+rnd()*212]);
+const edges=[];for(let i=0;i<N;i++){const d=pts.map((p,j)=>[Math.hypot(p[0]-pts[i][0],p[1]-pts[i][1]),j]).sort((a,b)=>a[0]-b[0]).slice(1,4);d.forEach(([,j])=>{if(!edges.some(e=>(e[0]===i&&e[1]===j)||(e[0]===j&&e[1]===i)))edges.push([i,j]);});}
+function build(svg){svg.innerHTML='';svgEl('rect',{width:320,height:240,rx:10,fill:'#f3f2ee'},svg);edges.forEach(([a,b])=>svgEl('line',{x1:pts[a][0],y1:pts[a][1],x2:pts[b][0],y2:pts[b][1],stroke:'#c9c6bb','stroke-width':1},svg));return pts.map(p=>svgEl('circle',{cx:p[0],cy:p[1],r:5.5,fill:'#b8b6ad'},svg));}
+const START=pts.map((p,i)=>[Math.hypot(p[0]-160,p[1]-120),i]).sort((a,b)=>a[0]-b[0])[0][1];
+let nodesT=build($('#netT')),nodesF=build($('#netF')),running=false,halve=false;
+$('#tp').oninput=e=>$('#tv').textContent=e.target.value;$('#fp').oninput=e=>$('#fv').textContent=halve?Math.round(e.target.value/2):e.target.value;
+async function race(){if(running)return;running=true;nodesT=build($('#netT'));nodesF=build($('#netF'));
+  const pT=$('#tp').value/100,pF=$('#fp').value/100/(halve?2:1);
+  const run=async(nodes,p,col,out,name)=>{const has=new Set([START]);nodes[START].setAttribute('fill',col);nodes[START].setAttribute('r',8);
+    for(let round=1;round<=6;round++){const next=[];[...has].forEach(i=>edges.forEach(([a,b])=>{const j=a===i?b:b===i?a:-1;if(j>=0&&!has.has(j)&&!next.includes(j)&&Math.random()<p)next.push(j);}));
+      next.forEach(j=>{has.add(j);nodes[j].setAttribute('fill',col);});out.textContent=`${name}: reached ${has.size} of ${N} people (round ${round} of 6)`;await sleep(reduceMotion?0:650);}
+    out.textContent=`${name}: reached ${has.size} of ${N} people after 6 rounds`;};
+  await Promise.all([run(nodesT,pT,COLORS.teal,$('#cT'),'True post'),run(nodesF,pF,COLORS.rust,$('#cF'),'False post')]);running=false;}
+$('#go').onclick=race;$('#fc').onclick=()=>{halve=!halve;$('#fc').textContent=halve?'Remove the fact-check label':'Add a fact-check label to the false post (halves resharing)';$('#fv').textContent=halve?Math.round($('#fp').value/2):$('#fp').value;race();};
+// share or check game
+const POSTS=[
+ ['"BREAKING!!! Schools closed for ONE MONTH starting tomorrow — forward to everyone before they delete this!!"','check','Capital letters, urgency, "before they delete this", no source. Check the ministry or school channel.'],
+ ['Your school\'s official account posts the exam timetable with the school logo, and it matches the letter sent home.','share','Known official source, and a second source agrees.'],
+ ['A photo of a shark swimming on a flooded motorway, posted by an account created yesterday.','check','A famous recycled hoax pattern. Trace the picture back with a reverse image search.'],
+ ['"A study says chocolate makes you smarter" with no link, on a site that sells chocolate.','check','No link to the study, and the source profits from the claim.'],
+ ['A news article, also reported by two other major outlets, quoting a named health official with a link to the official statement.','share','Named source, original statement linked, and other coverage agrees.']];
+let gi=0,gsc=0;function game(){const g=$('#game');if(gi>=POSTS.length){g.innerHTML='';$('#gs').textContent=`You judged ${gsc} of ${POSTS.length} correctly.`;return;}
+  g.innerHTML=`<div class="q"><p>${POSTS[gi][0]}</p><div class="row"><button data-a="share">Fine to share</button><button data-a="check" class="ghost">Check first</button></div><div class="why" style="display:block"></div></div>`;
+  $$('button',g).forEach(b=>b.onclick=()=>{const ok=b.dataset.a===POSTS[gi][1];if(ok)gsc++;$('.why',g).innerHTML=(ok?'<span class="ok">Yes.</span> ':'<span class="bad">Careful.</span> ')+POSTS[gi][2]+' <button id="nx" class="ghost">Next</button>';$$('.row button',g).forEach(x=>x.disabled=true);$('#nx').onclick=()=>{gi++;game();};});}
+game();
+renderQuiz($('#quiz'),[
+ {q:'Your uncle forwards a false health tip because he honestly believes it. This is…',opts:['Misinformation','Disinformation','Malinformation'],a:0,why:'False, but no intention to harm: a mistake.'},
+ {q:'A group invents a fake quote to make people angry before an election. This is…',opts:['Misinformation','Disinformation','Malinformation'],a:1,why:'False and deliberate: dishonest.'},
+ {q:'In the MIT study, who was mainly responsible for false news spreading faster?',opts:['Automated bot accounts','Ordinary human users','News companies'],a:1,why:'Bots spread true and false news at about the same rate; people made the difference.'},
+ {q:'You feel furious after reading a post. The best first move is to…',opts:['Share it so others know','Stop and notice the feeling','Comment angrily'],a:1,why:'Strong emotion is the signal to slow down. Then look at the source.'}
+],$('#score'));
+</script></body></html>

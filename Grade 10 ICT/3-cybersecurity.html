@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>3 · Cybersecurity — Grade 10 ICT</title>
+<link rel="stylesheet" href="assets/style.css"></head><body>
+<header class="top" style="background:#8f3520"><div class="crumb"><a href="index.html">Ismaail-School · Grade 10 ICT</a> · Concept 3 of 7</div>
+<h1>Challenge B: Cybersecurity</h1><p>Keeping devices, accounts and information safe from people who want to steal, change or block them.</p></header>
+<main style="--accent:#8f3520">
+
+<section class="card idea"><span class="tag">Hook</span><h2>The easiest lock to pick is a person</h2>
+<p>Most attacks do not start with a genius breaking a code. They start with an ordinary message that tricks someone into opening the door. In the FBI's 2025 report, <b>phishing</b> (fake messages) was the most-reported type of Internet crime.</p>
+<p><b>The idea in one line:</b> security protects three things about information. Picture your diary:</p>
+<div class="cols">
+<div class="mini"><h3>Confidentiality</h3><p>Only the right people can read it. <i>The diary has a lock.</i></p></div>
+<div class="mini"><h3>Integrity</h3><p>Nobody has secretly changed it. <i>No pages were rewritten.</i></p></div>
+<div class="mini"><h3>Availability</h3><p>You can get to it when you need it. <i>Nobody has hidden the diary.</i></p></div></div></section>
+
+<section class="card"><h2>Game: find the 5 warning signs</h2>
+<p>This email is invented (Palm Tree Bank is not a real bank). Click every part that should make you suspicious.</p>
+<svg id="mail" viewBox="0 0 700 330" role="img" aria-label="A fake bank email with five clickable warning signs">
+ <rect width="700" height="330" rx="12" fill="#fff" stroke="#d9d6cc"/>
+ <rect width="700" height="46" rx="12" fill="#efede6"/><text x="16" y="29" font-size="15" font-weight="700" fill="#1d1d26">Inbox — 1 new message</text>
+ <g class="flag" data-i="0"><rect class="hit" x="12" y="56" width="470" height="28" rx="6" fill="transparent"/><text x="18" y="76" font-size="15" fill="#1d1d26">From: Palm Tree Bank &lt;support@pa1mtree-bank.example&gt;</text></g>
+ <g class="flag" data-i="1"><rect class="hit" x="12" y="88" width="520" height="28" rx="6" fill="transparent"/><text x="18" y="108" font-size="15" font-weight="700" fill="#1d1d26">Subject: URGENT!! Your account will be closed in 24 hours</text></g>
+ <g class="flag" data-i="2"><rect class="hit" x="12" y="126" width="170" height="28" rx="6" fill="transparent"/><text x="18" y="146" font-size="15" fill="#1d1d26">Dear Customer,</text></g>
+ <text x="18" y="178" font-size="15" fill="#1d1d26">We detected unusual activity. To keep your account open, confirm your</text>
+ <text x="18" y="200" font-size="15" fill="#1d1d26">details now:</text>
+ <g class="flag" data-i="3"><rect class="hit" x="12" y="210" width="430" height="30" rx="6" fill="transparent"/><text x="18" y="231" font-size="15" fill="#0b3954" text-decoration="underline">http://palmtree-bank.verify-login.example/secure</text></g>
+ <g class="flag" data-i="4"><rect class="hit" x="12" y="246" width="560" height="28" rx="6" fill="transparent"/><text x="18" y="266" font-size="15" fill="#1d1d26">Reply with your password and the code we just sent to your phone.</text></g>
+ <text x="18" y="306" font-size="15" fill="#5a5a68">Palm Tree Bank Security Team</text>
+</svg>
+<p id="found" class="big" style="font-size:20px">Found 0 of 5</p><div id="why" class="hint" style="display:none"></div></section>
+
+<section class="card"><h2>Know your attacks</h2>
+<table><tr><th>Attack</th><th>What happens</th><th>Picture</th><th>Simple defence</th></tr>
+<tr><td><b>Phishing</b></td><td>A fake message tricks you into giving a password or clicking a bad link.</td><td>A fisherman with bait</td><td>Stop, check the sender, never share codes</td></tr>
+<tr><td><b>Malware</b></td><td>Harmful software gets installed on a device.</td><td>A germ in the machine</td><td>Update software, install only from official stores</td></tr>
+<tr><td><b>Ransomware</b></td><td>Malware locks your files and demands money.</td><td>A kidnapper holding files hostage</td><td>Keep backups</td></tr>
+<tr><td><b>Data breach</b></td><td>A company's stored customer data is stolen.</td><td>A burst pipe leaking records</td><td>A different password for every site</td></tr>
+<tr><td><b>Denial of service</b></td><td>A site is flooded with fake traffic until it stops working.</td><td>A crowd blocking a shop door</td><td>Handled by network engineers</td></tr></table>
+<div class="trap"><b>Trap: phishing vs hacking.</b> In phishing the victim <i>hands over</i> the key. In technical hacking the attacker <i>breaks</i> the lock. Different cause, so a different solution: education for the first, better software for the second.</div></section>
+
+<section class="card"><h2>Try it: how strong is a password?</h2>
+<p>Type a made-up password (never a real one). The estimate assumes an attacker who can try 10 billion guesses per second, a round illustrative number.</p>
+<div class="row"><input id="pw" type="text" value="sunny2026" style="flex:1 1 240px" aria-label="Test password"><span id="pwt" class="big" style="font-size:20px"></span></div>
+<svg viewBox="0 0 640 26" style="margin-top:8px"><rect width="640" height="26" rx="8" fill="#eeece5"/><rect id="pwbar" width="0" height="26" rx="8" fill="#8f3520"/></svg>
+<p id="pwmath" class="mono" style="font-size:14px"></p>
+<div class="hint"><b>Simple calculation.</b> 8 lowercase letters: 26 choices, 8 times, so 26<sup>8</sup> ≈ 2.1 × 10<sup>11</sup> combinations. At 10<sup>10</sup> guesses per second that is about 21 seconds. Make it 12 letters: 26<sup>12</sup> ≈ 9.5 × 10<sup>16</sup>, which takes about 110 days. <b>Length beats cleverness.</b> A real attacker also tries common words first, so "password123" falls instantly whatever the maths says.</div></section>
+
+<section class="card"><h2>Animation: money lost to reported Internet crime</h2>
+<svg id="loss" viewBox="0 0 640 300" role="img" aria-label="Bar chart of losses reported to the FBI Internet Crime Complaint Center from 2020 to 2025"></svg>
+<div class="row"><button id="replay" class="ghost">Replay</button></div>
+<ol class="steps"><li class="done"><b>Growth in one year:</b> (20.9 − 16.6) ÷ 16.6 = 4.3 ÷ 16.6 = 0.259, so about <b>26%</b> more in 2025 than 2024.</li>
+<li class="done"><b>Growth in five years:</b> 20.9 ÷ 4.2 ≈ 5.0, so losses became about <b>five times</b> larger.</li></ol>
+<div class="trap"><b>Think like a Data Analyst.</b> These are only crimes <i>reported</i> to one agency in one country (1,008,597 complaints in 2025). The real world total is certainly higher. Always say what your data does and does not cover; that earns marks for critical thinking.</div>
+<div data-story="3"></div></section>
+
+<section class="card"><h2>Ideas for your project</h2>
+<ul><li><b>Documentary:</b> "Anatomy of a scam message": follow one phishing message from sender to victim.</li>
+<li><b>Debate motion:</b> "Companies, not users, should be responsible when accounts are stolen."</li>
+<li><b>Action plan:</b> a "Stop – Check – Report" campaign for your school with posters and a 5-minute assembly demo.</li></ul></section>
+
+<section class="card"><h2>Try it now</h2><div id="quiz"></div><p id="score" class="big" style="font-size:20px"></p><div data-recap="3"></div>
+<h3>Sources to cite</h3><ul class="src"><li>Federal Bureau of Investigation, Internet Crime Complaint Center (2026). <i>2025 Internet Crime Report</i>. <a href="https://www.ic3.gov">ic3.gov</a> (earlier years from the same annual reports).</li>
+<li>World Economic Forum (2026). <i>Global Risks Report 2026</i>: cyber insecurity ranked 6th among risks for the next two years. <a href="https://www.weforum.org/publications/global-risks-report-2026/digest/">weforum.org</a></li></ul></section>
+
+<footer class="nav"><a href="2-digital-divide.html">← 2 · The digital divide</a><a href="4-misinformation.html">4 · Misinformation →</a></footer>
+</main>
+<script src="assets/common.js"></script>
+<script>
+const WHY=['<b>Sender address:</b> "pa1mtree" uses the digit 1 instead of the letter l. Look-alike addresses are a classic trick.',
+'<b>Urgency:</b> "URGENT, 24 hours" is there to make you act before you think.',
+'<b>Generic greeting:</b> your real bank knows your name.',
+'<b>Odd link:</b> the real site name is the part just before the last dot-word. Here it is "verify-login", not the bank.',
+'<b>Asks for secrets:</b> no real organisation asks you to send a password or a one-time code.'];
+let found=new Set();
+$$('#mail .flag').forEach(g=>{g.setAttribute('tabindex',0);const hit=()=>{g.classList.add('found');found.add(g.dataset.i);$('#found').textContent=`Found ${found.size} of 5`+(found.size===5?' — you would not be fooled.':'');$('#why').style.display='block';$('#why').innerHTML=WHY[g.dataset.i];};g.onclick=hit;g.onkeydown=e=>{if(e.key==='Enter')hit();};});
+function human(s){if(s<1)return'less than a second';const u=[['years',31557600],['days',86400],['hours',3600],['minutes',60],['seconds',1]];for(const[n,v]of u){if(s>=v){const x=s/v;return(x>=1e6?x.toExponential(1).replace('e+',' × 10^'):x>=100?Math.round(x).toLocaleString():x.toFixed(1))+' '+n;}}}
+function pw(){const p=$('#pw').value;let set=0;if(/[a-z]/.test(p))set+=26;if(/[A-Z]/.test(p))set+=26;if(/\d/.test(p))set+=10;if(/[^A-Za-z0-9]/.test(p))set+=32;
+  const combos=Math.pow(set||1,p.length),secs=combos/1e10/2;
+  $('#pwt').textContent=p?human(secs):'';$('#pwbar').setAttribute('width',Math.max(0,Math.min(640,Math.log10(combos+1)/26*640)));
+  $('#pwmath').innerHTML=p?`${set} possible characters, ${p.length} positions → ${set}<sup>${p.length}</sup> ≈ ${combos.toExponential(1).replace('e+',' × 10^')} combinations; on average half must be tried.`:'';}
+$('#pw').oninput=pw;pw();
+const D=[[2020,4.2],[2021,6.9],[2022,10.3],[2023,12.5],[2024,16.6],[2025,20.9]];
+function loss(){const s=$('#loss');s.innerHTML='';svgText(s,0,20,'Losses reported to the FBI IC3 (billion US dollars)',{'font-weight':700,'font-size':16});
+  svgEl('line',{x1:40,y1:260,x2:630,y2:260,stroke:'#4a4a5a','stroke-width':2},s);
+  const bars=D.map(([y,v],i)=>{const x=60+i*96;svgText(s,x+30,282,y,{'text-anchor':'middle'});return[svgEl('rect',{x,y:260,width:60,height:0,rx:5,fill:i===5?COLORS.rust:'#c98a78'},s),svgText(s,x+30,250,'',{'text-anchor':'middle','font-weight':700}),v];});
+  tween(1400,e=>bars.forEach(([r,t,v])=>{const h=v*10*e;r.setAttribute('y',260-h);r.setAttribute('height',h);t.setAttribute('y',252-h);t.textContent='$'+(v*e).toFixed(1);}));}
+loss();$('#replay').onclick=loss;
+renderQuiz($('#quiz'),[
+ {q:'A hospital\'s files are locked by attackers who demand payment. Which of the three protections is lost first?',opts:['Confidentiality','Integrity','Availability'],a:2,why:'Staff cannot get to the files when they need them. That is availability (the hidden diary).'},
+ {q:'Someone quietly changes the marks in a school database. This attacks…',opts:['Integrity','Availability','Confidentiality'],a:0,why:'The information has been altered: pages of the diary rewritten.'},
+ {q:'Which password takes longest to guess by trying every combination?',opts:['Xk#9','sunflowerbridgecamel','Pass123'],a:1,why:'20 characters beats 4 or 7 by an enormous margin. Length matters most.'},
+ {q:'The FBI figures are best described as…',opts:['All cybercrime in the world','Losses people chose to report to one US agency','An estimate made by a newspaper'],a:1,why:'Reported, to one agency. The true global number is higher. Say so in your project.'}
+],$('#score'));
+</script></body></html>

@@ -1,0 +1,43 @@
+/* Tiny slide-deck engine: 1280x720 stage scaled to fit the window. */
+html,body{margin:0;height:100%;background:#14141c;overflow:hidden;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Carlito,sans-serif}
+#stage{position:absolute;left:50%;top:50%;width:1280px;height:720px;transform-origin:center;background:#f7f5f0;color:#1d1d26;overflow:hidden}
+.slide{position:absolute;inset:0;padding:60px 76px;display:none;flex-direction:column;box-sizing:border-box}
+.slide.on{display:flex;animation:slidein .45s ease}
+@keyframes slidein{from{opacity:0;transform:translateX(40px)}to{opacity:1;transform:none}}
+.slide h1{font-size:68px;line-height:1.05;margin:0 0 18px}
+.slide h2{font-size:46px;margin:0 0 22px;color:var(--c,#0b3954)}
+.slide p,.slide li{font-size:30px;line-height:1.35;margin:0 0 14px}
+.slide ul,.slide ol{margin:0;padding-left:36px}
+.slide .kicker{font-size:20px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:var(--c,#0b3954);margin-bottom:10px}
+.slide .huge{font-size:150px;font-weight:800;line-height:1;color:var(--c,#0b3954)}
+.slide .src{font-size:17px;color:#5a5a68;margin-top:auto}
+.slide.dark{background:var(--c,#0b3954);color:#fff}
+.slide.dark h2,.slide.dark .kicker,.slide.dark .huge{color:#fff}
+.slide.dark .src{color:#d8dde6}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;flex:1}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.box{background:#fff;border-radius:16px;padding:22px 24px;border-top:10px solid var(--c,#0b3954);box-shadow:0 2px 6px rgba(0,0,0,.08)}
+.box h3{margin:0 0 8px;font-size:30px;color:var(--c,#0b3954)}
+.box p{font-size:23px;margin:0}
+.b{opacity:0;transform:translateY(14px);transition:opacity .45s,transform .45s}
+.b.show{opacity:1;transform:none}
+.slide svg{max-width:100%;height:auto}
+#bar{position:fixed;left:0;bottom:0;height:6px;background:#f0b429;transition:width .3s;z-index:5}
+#ui{position:fixed;right:10px;bottom:14px;display:flex;gap:6px;z-index:6}
+#ui button,#ui a{font:600 15px system-ui;padding:8px 12px;border-radius:8px;border:0;background:rgba(255,255,255,.14);color:#fff;cursor:pointer;text-decoration:none}
+#ui button:focus-visible,#ui a:focus-visible{outline:3px solid #f0b429}
+#notes{position:fixed;left:0;right:0;bottom:6px;background:rgba(20,20,28,.94);color:#fff;font-size:17px;line-height:1.4;padding:12px 150px 12px 18px;display:none;z-index:4}
+#notes.on{display:block}
+@keyframes grow{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+@keyframes growx{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes pop{0%{transform:scale(0)}80%{transform:scale(1.12)}100%{transform:scale(1)}}
+@keyframes dash{to{stroke-dashoffset:-40}}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.slide.on .grow{transform-origin:bottom;transform-box:fill-box;animation:grow 1s ease both}
+.slide.on .growx{transform-origin:left;transform-box:fill-box;animation:growx 1s ease both}
+.slide.on .pop{transform-origin:center;transform-box:fill-box;animation:pop .6s ease both}
+.flow{stroke-dasharray:8 8;animation:dash 1.2s linear infinite}
+.bob{animation:bob 3s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media print{html,body{overflow:visible;height:auto;background:#fff}#stage{position:static;transform:none!important}.slide{display:flex!important;position:relative;height:720px;page-break-after:always}.b{opacity:1;transform:none}#ui,#bar,#notes{display:none!important}}
+@page{size:1280px 720px;margin:0}
