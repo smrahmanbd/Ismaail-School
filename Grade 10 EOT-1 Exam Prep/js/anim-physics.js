@@ -1,0 +1,185 @@
+/* Physics animations: Gravitation, Rotational Motion, Momentum */
+(function(){
+  const A=SH.anims, D=SH.draw, f=SH.fmt, TAU=Math.PI*2;
+  const kep=(M,e)=>{ let E=M; for(let i=0;i<8;i++) E-=(E-e*Math.sin(E)-M)/(1-e*Math.cos(E)); return E; };
+
+  A.p_kepler=function(host){
+    const S=SH.stage(host,'Kepler’s 1st and 2nd laws: ellipse, and equal areas in equal times',{h:380});
+    const ec=S.slider('how stretched (eccentricity)',0,0.7,0.5,0.05,v=>f(v));
+    S.loop((t,dt,P)=>{ const c=S.ctx, a=165, e=ec.v, b=a*Math.sqrt(1-e*e), cx=320, cy=178, sx=cx+a*e, T=9;
+      const pos=M=>{const E=kep(M,e);return [cx+a*Math.cos(E),cy-b*Math.sin(E)];};
+      c.strokeStyle=P.mut; c.lineWidth=1.5; c.beginPath(); c.ellipse(cx,cy,a,b,0,0,TAU); c.stroke();
+      const sect=(M0,M1,col)=>{ c.beginPath(); c.moveTo(sx,cy); for(let i=0;i<=24;i++){const p=pos(M0+(M1-M0)*i/24); c.lineTo(p[0],p[1]);} c.closePath(); c.fillStyle=D.alpha(col,.4); c.fill(); };
+      sect(-TAU/16,TAU/16,P.b); sect(Math.PI-TAU/16,Math.PI+TAU/16,P.a);
+      D.dot(c,sx,cy,13,P.d); D.text(c,'Sun (at one focus)',sx,cy+26,P.mut,11,'center'); D.dot(c,cx-a*e,cy,3,P.mut); D.text(c,'empty focus',cx-a*e,cy+14,P.mut,10,'center');
+      const M=(t/T*TAU)%TAU, p=pos(M), r=Math.hypot(p[0]-sx,p[1]-cy), v=Math.sqrt(2/r-1/a), vmax=Math.sqrt(2/(a*(1-e))-1/a);
+      D.line(c,sx,cy,p[0],p[1],P.mut,1,[3,4]); D.dot(c,p[0],p[1],8,P.c,P.bg);
+      D.rr(c,14,360,200,12,6,P.line); D.rr(c,14,360,200*v/vmax,12,6,P.c); D.text(c,'planet speed',14,348,P.mut,11);
+      D.text(c,'fast here (close)',cx+a+8,cy-30,P.b,11,'left',true); D.text(c,'slow here (far)',cx-a-8,cy-30,P.a,11,'right',true);
+      S.cap('<b>1st law:</b> the orbit is an ellipse with the Sun at one focus (set the slider to 0 for a circle).<br><b>2nd law:</b> the <span style="color:'+P.b+'">orange</span> and <span style="color:'+P.a+'">blue</span> slices take the <b>same time</b> and have the <b>same area</b>. Near the Sun the slice is short and fat, so the planet must move faster there.'); });
+  };
+
+  A.p_kepler3=function(host){
+    const S=SH.stage(host,'Kepler’s 3rd law: farther planets take much longer',{h:340});
+    const rr=S.slider('orbit radius of planet B',0.4,5.2,2.5,0.1,v=>f(v,1)+' AU');
+    S.loop((t,dt,P)=>{ const c=S.ctx, cx=230, cy=170, k=31, r=rr.v, T=Math.pow(r,1.5), yr=t/3;
+      D.dot(c,cx,cy,9,P.d);
+      [[1,1,P.a,'A (Earth): r = 1 AU, T = 1 yr'],[r,T,P.b,'B']].forEach((o,i)=>{ c.strokeStyle=D.alpha(o[2],.6); c.lineWidth=1.5; c.beginPath(); c.arc(cx,cy,o[0]*k,0,TAU); c.stroke();
+        const a=-yr/o[1]*TAU; D.dot(c,cx+o[0]*k*Math.cos(a),cy+o[0]*k*Math.sin(a),6,o[2],P.bg); });
+      const x=420; D.text(c,'Time passed: '+f(yr%100,1)+' years',x,40,P.ink,14,'left',true);
+      D.text(c,'A: r = 1 AU   T = 1 yr',x,80,P.a,13,'left',true); D.text(c,'B: r = '+f(r,1)+' AU   T = '+f(T,2)+' yr',x,104,P.b,13,'left',true);
+      D.text(c,'r³ = '+f(r*r*r,2),x,150,P.mut,13); D.text(c,'T² = '+f(T*T,2),x,172,P.mut,13); D.text(c,'T² ÷ r³ = 1 for both',x,200,P.ink,13,'left',true);
+      D.text(c,'Laps: A '+Math.floor(yr)+'   B '+Math.floor(yr/T),x,240,P.mut,13);
+      S.cap('<b>3rd law:</b> (T<sub>A</sub> / T<sub>B</sub>)² = (r<sub>A</sub> / r<sub>B</sub>)³. Cube the distance, square the time.<br>Planet B at '+f(r,1)+' AU: T = √('+f(r,1)+'³) = <b>'+f(T,2)+' years</b>. '+(r>1?'Farther than Earth → longer year, and it also moves more slowly.':r<1?'Closer than Earth → shorter year.':'Same as Earth.')); });
+  };
+
+  A.p_grav=function(host){
+    const S=SH.stage(host,'Universal gravitation: F = G m₁m₂ / r²',{h:280});
+    const m1=S.slider('m₁',1,10,4,1), m2=S.slider('m₂',1,10,2,1), r=S.slider('distance r',1,5,2,.5,v=>f(v,1));
+    S.loop((t,dt,P)=>{ const c=S.ctx, cy=120, x1=320-r.v*50, x2=320+r.v*50, F=m1.v*m2.v/(r.v*r.v), L=Math.min(r.v*50-8,22+F*3.5)*(1+.05*Math.sin(t*4));
+      D.line(c,x1,cy+70,x2,cy+70,P.mut,1.5); D.line(c,x1,cy+64,x1,cy+76,P.mut,1.5); D.line(c,x2,cy+64,x2,cy+76,P.mut,1.5); D.text(c,'r = '+f(r.v,1)+' (centre to centre)',320,cy+86,P.mut,12,'center');
+      D.dot(c,x1,cy,10+m1.v*2.6,D.alpha(P.a,.85)); D.dot(c,x2,cy,10+m2.v*2.6,D.alpha(P.b,.85));
+      D.text(c,'m₁ = '+m1.v,x1,cy-50,P.a,13,'center',true); D.text(c,'m₂ = '+m2.v,x2,cy-50,P.b,13,'center',true);
+      D.arrow(c,x1,cy,x1+L,cy,P.ink,4); D.arrow(c,x2,cy,x2-L,cy,P.ink,4);
+      D.text(c,'Force on each = '+f(F,2)+' units (G left out)',320,22,P.ink,14,'center',true);
+      S.cap('The two arrows are <b>always equal</b>: each object pulls the other with the same size of force (Newton’s 3rd law), even if one is much heavier.<br>Double a mass → force doubles. Double the distance → force becomes <b>¼</b>. Triple the distance → <b>1/9</b>. That is the “inverse square” rule.'); });
+  };
+
+  A.p_cannon=function(host){
+    const S=SH.stage(host,'Newton’s cannon: an orbit is falling without ever landing',{h:380});
+    const sp=S.slider('launch speed',0.5,1.5,0.8,0.05,v=>f(v,2)+' × orbit speed');
+    const cx=320, cy=215, R=95, r0=R+22, GM=r0*120*120; let x,y,vx,vy,trail,dead,age;
+    const reset=()=>{ x=cx; y=cy-r0; vx=120*sp.v; vy=0; trail=[]; dead=0; age=0; }; sp.on=reset; reset();
+    S.loop((t,dt,P)=>{ const c=S.ctx;
+      for(let i=0;i<8&&!dead;i++){ const h=dt/8*1.3, dx=x-cx, dy=y-cy, d=Math.hypot(dx,dy), g=-GM/(d*d*d); vx+=g*dx*h; vy+=g*dy*h; x+=vx*h; y+=vy*h; age+=h;
+        if(Math.hypot(x-cx,y-cy)<R) dead=1; if(x<-400||x>1040||y<-400||y>780) dead=2; }
+      if(!dead&&trail.length<1500) trail.push([x,y]); if(dead){ dead+=dt; if(dead>3) reset(); } if(age>16) reset();
+      D.dot(c,cx,cy,R,D.alpha(P.a,.3),P.a); D.text(c,'Earth',cx,cy,P.a,14,'center',true);
+      D.line(c,cx,cy-R,cx,cy-r0,P.mut,3); D.text(c,'tall mountain',cx-8,cy-r0-12,P.mut,11,'right');
+      c.strokeStyle=P.b; c.lineWidth=2; c.beginPath(); trail.forEach((p,i)=>i?c.lineTo(p[0],p[1]):c.moveTo(p[0],p[1])); c.stroke();
+      D.dot(c,x,y,5,P.b,P.bg); const d=Math.hypot(x-cx,y-cy); if(dead<1) D.arrow(c,x,y,x+(cx-x)/d*30,y+(cy-y)/d*30,P.c,2);
+      const v=sp.v; S.cap((v<0.99?'<b>Too slow:</b> the ball curves down and hits the ground. Faster throw → lands farther round the Earth.'
+        :v<1.01?'<b>Just right:</b> the ground curves away exactly as fast as the ball falls. It keeps falling but never gets closer: a <b>circular orbit</b>, v = √(G m<sub>E</sub> / r).'
+        :v<1.41?'<b>Faster than circular speed:</b> the orbit becomes an ellipse (Kepler’s 1st law).':'<b>1.41 × orbit speed or more:</b> the ball escapes and does not come back.')+
+        '<br>The <span style="color:'+P.c+'">green arrow</span> is gravity. It is the only force, so astronauts in orbit are in free fall. They feel “weightless” because nothing pushes up on them, not because gravity is zero.'); });
+  };
+
+  A.p_ang=function(host){
+    const S=SH.stage(host,'Rotation: same angle for everyone, more speed farther out',{h:330});
+    const om=S.slider('angular velocity ω',0.5,4,1.5,0.5,v=>f(v,1)+' rad/s'), ri=S.slider('inner bug at r',0.2,0.9,0.4,0.1,v=>f(v,1)+' m');
+    let th=0;
+    S.loop((t,dt,P)=>{ const c=S.ctx, cx=190, cy=165, R=130; if(S.playing) th+=om.v*dt; const a=th%TAU;
+      D.dot(c,cx,cy,R,D.alpha(P.mut,.12),P.mut); D.wedge(c,cx,cy,44,0,-a,D.alpha(P.d,.5));
+      D.line(c,cx,cy,cx+R,cy,P.mut,1,[4,4]); D.line(c,cx,cy,cx+R*Math.cos(a),cy-R*Math.sin(a),P.ink,2);
+      [[ri.v,P.b],[1,P.a]].forEach(o=>{ const r=o[0]*R; c.strokeStyle=D.alpha(o[1],.8); c.lineWidth=3; c.beginPath(); c.arc(cx,cy,r,0,-a,true); c.stroke();
+        const x=cx+r*Math.cos(a), y=cy-r*Math.sin(a); D.dot(c,x,y,7,o[1],P.bg); D.arrow(c,x,y,x-Math.sin(a)*o[0]*om.v*22,y-Math.cos(a)*o[0]*om.v*22,o[1],2.5); });
+      D.dot(c,cx,cy,4,P.ink);
+      const x=360; D.text(c,'θ = '+f(a,2)+' rad = '+Math.round(a*180/Math.PI)+'°',x,40,P.d,15,'left',true); D.text(c,'(one full turn = 2π rad ≈ 6.28 rad)',x,62,P.mut,12);
+      D.text(c,'Both bugs: ω = '+f(om.v,1)+' rad/s',x,100,P.ink,14,'left',true);
+      D.text(c,'Inner bug  r = '+f(ri.v,1)+' m',x,140,P.b,13,'left',true); D.text(c,'v = rω = '+f(ri.v*om.v,2)+' m/s    d = rθ = '+f(ri.v*a,2)+' m',x,160,P.b,13);
+      D.text(c,'Outer bug  r = 1.0 m',x,196,P.a,13,'left',true); D.text(c,'v = rω = '+f(om.v,2)+' m/s    d = rθ = '+f(a,2)+' m',x,216,P.a,13);
+      D.text(c,'Time for one turn = 2π/ω = '+f(TAU/om.v,2)+' s',x,256,P.mut,13);
+      S.cap('Every point on a turning wheel sweeps the <b>same angle</b> each second (same ω). But a point farther from the centre has a bigger circle to cover in the same time, so its <b>linear speed v = rω</b> is larger. Distance along the arc: <b>d = rθ</b> (θ in radians).'); });
+  };
+
+  A.p_torque=function(host){
+    const S=SH.stage(host,'Torque: τ = F r sin θ (force × lever arm)',{h:320});
+    const F=S.slider('force F',10,100,50,5,v=>v+' N'), r=S.slider('distance r',0.1,0.5,0.4,0.05,v=>f(v,2)+' m'), an=S.slider('angle θ',0,180,90,5,v=>v+'°');
+    let spin=0;
+    S.loop((t,dt,P)=>{ const c=S.ctx, px=110, py=200, L=r.v*800, th=an.v*Math.PI/180, tau=F.v*r.v*Math.sin(th); if(S.playing) spin+=tau*dt*.12;
+      D.rr(c,px,py-9,L,18,9,D.alpha(P.mut,.35),P.mut);
+      c.save(); c.translate(px,py); c.rotate(-spin); D.poly(c,[0,1,2,3,4,5].map(i=>[22*Math.cos(i*TAU/6),22*Math.sin(i*TAU/6)]),P.d,P.ink,2); D.line(c,0,0,18,0,P.ink,2); c.restore();
+      const ex=px+L, fl=F.v*1.1, fx=ex+fl*Math.cos(th), fy=py-fl*Math.sin(th);
+      D.line(c,ex,py,ex+70,py,P.mut,1,[4,4]); D.wedge(c,ex,py,24,0,-th,D.alpha(P.c,.5)); D.arrow(c,ex,py,fx,fy,P.b,4); D.text(c,'F',fx+8,fy-8,P.b,14,'left',true);
+      const la=L*Math.sin(th); // lever arm drawn from pivot perpendicular to the force line
+      D.line(c,px,py,ex-L*Math.cos(th)*Math.cos(th),py+L*Math.cos(th)*Math.sin(th),P.a,2.5,[6,4]); D.text(c,'lever arm = r sin θ = '+f(r.v*Math.sin(th),2)+' m',px+10,py+46,P.a,12,'left',true);
+      D.line(c,ex-400*Math.cos(th),py+400*Math.sin(th),ex+400*Math.cos(th),py-400*Math.sin(th),D.alpha(P.b,.3),1,[2,5]);
+      D.text(c,'τ = '+F.v+' × '+f(r.v,2)+' × sin '+an.v+'° = '+f(tau,1)+' N·m',320,28,P.ink,15,'center',true);
+      S.cap('Torque is the <b>turning effect</b> of a force. Push hard, push far from the pivot, and push at <b>90°</b> to the wrench: that gives the most torque. At 0° or 180° you only push or pull along the wrench, so the bolt does not turn at all (τ = 0).<br>The <span style="color:'+P.a+'">lever arm</span> is the perpendicular distance from the pivot to the line of the force.'); });
+  };
+
+  A.p_inertia=function(host){
+    const S=SH.stage(host,'Moment of inertia: same torque, different spin-up',{h:300});
+    const rb=S.slider('masses on bar B at r',0.2,1,1,0.1,v=>f(v,1)+' m');
+    let w=[0,0], a=[0,0], T0=0; rb.on=()=>{w=[0,0];a=[0,0];T0=S.t;};
+    S.loop((t,dt,P)=>{ const c=S.ctx, tau=2, m=1, rs=[0.2,rb.v], I=rs.map(r=>2*m*r*r); if(t-T0>6){w=[0,0];a=[0,0];T0=t;}
+      [0,1].forEach(i=>{ const al=tau/I[i]; if(S.playing){ w[i]+=al*dt; a[i]+=w[i]*dt; } const cx=170+i*300, cy=130, L=110, col=i?P.b:P.a;
+        D.line(c,cx-L*Math.cos(a[i]),cy-L*Math.sin(a[i]),cx+L*Math.cos(a[i]),cy+L*Math.sin(a[i]),P.mut,5); D.dot(c,cx,cy,5,P.ink);
+        [-1,1].forEach(s=>D.dot(c,cx+s*rs[i]*L*Math.cos(a[i]),cy+s*rs[i]*L*Math.sin(a[i]),13,col,P.bg));
+        D.text(c,'Bar '+'AB'[i]+': masses at r = '+f(rs[i],1)+' m',cx,262,col,13,'center',true);
+        D.text(c,'I = 2mr² = '+f(I[i],2)+' kg·m²    α = τ/I = '+f(al,1)+' rad/s²',cx,282,P.mut,11.5,'center'); });
+      D.text(c,'Same torque on both: τ = 2 N·m    (restarts every 6 s)',320,16,P.ink,13,'center',true);
+      S.cap('<b>Moment of inertia I</b> is “rotational laziness”. It depends on how much mass there is <b>and how far it is from the axis</b> (I = mr² for a small mass). Mass far out → large I → hard to start (or stop) spinning.<br>Newton’s 2nd law for rotation: <b>α = τ<sub>net</sub> / I</b>. Double r → I is 4× bigger → α is 4× smaller.'); });
+  };
+
+  A.p_seesaw=function(host){
+    const S=SH.stage(host,'Equilibrium: clockwise torque = counterclockwise torque',{h:300});
+    const m1=S.slider('left mass',10,60,40,5,v=>v+' kg'), d1=S.slider('at',0.5,2.5,1.5,0.25,v=>f(v,2)+' m'), m2=S.slider('right mass',10,60,30,5,v=>v+' kg'), d2=S.slider('at',0.5,2.5,2,0.25,v=>f(v,2)+' m');
+    let tilt=0;
+    S.loop((t,dt,P)=>{ const c=S.ctx, cx=320, cy=170, k=100, g=9.8, tl=m1.v*g*d1.v, tr=m2.v*g*d2.v, net=tr-tl, target=Math.abs(net)<1?0:(net>0?1:-1)*0.2; tilt+=(target-tilt)*Math.min(1,dt*3);
+      D.poly(c,[[cx,cy+6],[cx-26,cy+62],[cx+26,cy+62]],D.alpha(P.mut,.4),P.mut,2);
+      c.save(); c.translate(cx,cy); c.rotate(tilt); D.rr(c,-270,-6,540,12,6,P.d);
+      [[-d1.v,m1.v,P.a],[d2.v,m2.v,P.b]].forEach(o=>{ const s=16+o[1]*.5; D.rr(c,o[0]*k-s/2,-6-s,s,s,5,o[2]); D.text(c,o[1]+' kg',o[0]*k,-16-s,o[2],12,'center',true); D.arrow(c,o[0]*k,8,o[0]*k,8+o[1]*.9,P.ink,2.5); });
+      for(let i=-2;i<=2;i++) if(i) D.text(c,Math.abs(i)+' m',i*k,-0.5,P.bg,9,'center',true);
+      c.restore();
+      D.text(c,'Left: '+m1.v+' × 9.8 × '+f(d1.v,2)+' = '+f(tl,0)+' N·m (counterclockwise)',20,262,P.a,12.5,'left',true); D.text(c,'Right: '+m2.v+' × 9.8 × '+f(d2.v,2)+' = '+f(tr,0)+' N·m (clockwise)',20,284,P.b,12.5,'left',true);
+      S.cap((Math.abs(net)<1?'<b>Balanced!</b> Net torque = 0, so the seesaw is in rotational equilibrium.':'Net torque = '+f(Math.abs(net),0)+' N·m '+(net>0?'clockwise':'counterclockwise')+', so the seesaw rotates. Try to balance it.')+
+        '<br>Balance rule: <b>m₁ d₁ = m₂ d₂</b>. A light person can balance a heavy one by sitting farther out. Full equilibrium needs <b>both</b> ΣF = 0 and Στ = 0.'); });
+  };
+
+  A.p_topple=function(host){
+    const S=SH.stage(host,'Centre of mass and stability: when does it tip over?',{h:320});
+    const hh=S.slider('height of box',60,220,160,10,v=>(v/100).toFixed(1)+' m'), tl=S.slider('tilt',0,60,15,1,v=>v+'°');
+    S.loop((t,dt,P)=>{ const c=S.ctx, w=90, h=hh.v, a=tl.v*Math.PI/180, px=380, py=270, crit=Math.atan(w/h)*180/Math.PI, tip=tl.v>crit;
+      D.line(c,40,py,600,py,P.mut,3);
+      const R=(x,y)=>[px+x*Math.cos(a)+y*Math.sin(a), py-(-x*Math.sin(a)+y*Math.cos(a))]; // tip clockwise about the right-bottom corner; box extends to the left (x<0)
+      const pts=[R(0,0),R(-w,0),R(-w,h),R(0,h)], cm=R(-w/2,h/2);
+      D.poly(c,pts,D.alpha(tip?P.b:P.c,.3),tip?P.b:P.c,2.5);
+      D.line(c,cm[0],cm[1],cm[0],py+14,P.ink,2,[5,4]); D.dot(c,cm[0],cm[1],6,P.ink,P.bg); D.text(c,'centre of mass',cm[0]-10,cm[1]-12,P.ink,12,'right',true);
+      D.arrow(c,cm[0],cm[1],cm[0],cm[1]+46,P.ink,3);
+      D.line(c,px-w,py+8,px,py+8,P.a,5); D.text(c,'base side',px-w/2,py+22,P.a,11,'center',true); D.dot(c,px,py,5,P.b); D.text(c,'pivot corner',px+8,py+22,P.b,11,'left',true);
+      D.text(c,tip?'TIPS OVER':'falls back (stable)',150,60,tip?P.b:P.c,20,'center',true); D.text(c,'tips when tilt > '+f(crit,0)+'°',150,86,P.mut,13,'center');
+      S.cap('Drop a vertical line from the centre of mass. If it lands on the <b>base side</b> of the pivot corner (inside the support base), gravity’s torque turns the box back upright. If it lands <b>past the corner</b>, the torque tips it over.<br>A low centre of mass and a wide base make an object more stable (racing cars are low and wide). This '+(h/100).toFixed(1)+' m box tips beyond <b>'+f(crit,0)+'°</b>.'); });
+  };
+
+  A.p_impulse=function(host){
+    const S=SH.stage(host,'Impulse: same change in momentum, longer time → smaller force',{h:320});
+    const ts=S.slider('stopping time Δt',0.02,0.5,0.05,0.01,v=>f(v,2)+' s');
+    S.loop((t,dt,P)=>{ const c=S.ctx, m=60, v=10, dp=m*v, F=dp/ts.v, T=t%4, wall=250, cush=ts.v*180+6;
+      D.rr(c,wall,60,14,150,3,P.mut); D.rr(c,wall-cush,80,cush,110,8,D.alpha(P.c,.35),P.c); D.text(c,ts.v<0.06?'hard surface':'soft cushion / airbag',wall-cush/2-2,224,P.c,11,'center',true);
+      let x; const x0=30, hit=wall-cush-18; if(T<1.5) x=x0+(hit-x0)*T/1.5; else { const u=Math.min(1,(T-1.5)/(.25+ts.v*3)); x=hit+(cush*.75)*(1-(1-u)*(1-u)); }
+      D.dot(c,x,135,18,P.b,P.bg); D.text(c,'60 kg',x,135,P.bg,10,'center',true); if(T<1.5) D.arrow(c,x+20,135,x+60,135,P.b,3);
+      D.text(c,'p = mv = 60 × 10 = 600 kg·m/s → 0',20,30,P.ink,13,'left',true);
+      // F-t graph
+      const gx=330, gy=250, gw=280, gh=200; D.line(c,gx,gy,gx+gw,gy,P.mut,1.5); D.line(c,gx,gy,gx,gy-gh,P.mut,1.5); D.text(c,'time',gx+gw-4,gy+12,P.mut,11,'right'); D.text(c,'force',gx+6,gy-gh+2,P.mut,11);
+      const bw=ts.v/0.5*gw, bh=Math.min(gh-14,F/30000*(gh-14)); D.rr(c,gx,gy-bh,bw,bh,2,D.alpha(P.a,.45),P.a);
+      D.text(c,'area = FΔt = 600 N·s (always)',gx+gw/2+10,gy-gh+22,P.a,12,'center',true);
+      D.text(c,'F = Δp/Δt = 600 ÷ '+f(ts.v,2)+' = '+Math.round(F).toLocaleString()+' N',gx+gw/2+10,gy+30,P.ink,13,'center',true);
+      S.cap('<b>Impulse–momentum theorem:</b> FΔt = Δp = mv<sub>f</sub> − mv<sub>i</sub>. The person must lose the same 600 kg·m/s either way. An airbag, bent knees or a crumple zone <b>stretch the time</b>, so the force drops. Here: '+Math.round(F).toLocaleString()+' N. Make Δt ten times longer and the force is ten times smaller.'); });
+  };
+
+  A.p_collide=function(host){
+    const S=SH.stage(host,'Conservation of momentum: total p before = total p after',{h:330});
+    const ty=S.select('Type',['Bounce apart (elastic)','Stick together (inelastic)','Push apart from rest (recoil / explosion)']);
+    const m1=S.slider('m₁',1,6,2,1,v=>v+' kg'), v1=S.slider('v₁',0,5,3,0.5,v=>f(v,1)+' m/s'), m2=S.slider('m₂',1,6,4,1,v=>v+' kg'), v2=S.slider('v₂',-4,2,-1,0.5,v=>f(v,1)+' m/s');
+    let x1,x2,u1,u2,hit,age; const k=45;
+    const reset=()=>{ age=0; hit=false; if(ty.v===2){x1=300;x2=300+wd(m1.v)/2+wd(m2.v)/2;u1=0;u2=0;} else {x1=110;x2=520;u1=v1.v;u2=v2.v;} };
+    const wd=m=>38+m*7; [ty,m1,v1,m2,v2].forEach(s=>s.on=reset); reset();
+    S.loop((t,dt,P)=>{ const c=S.ctx, a=m1.v, b=m2.v; if(S.playing){ age+=dt; x1+=u1*k*dt; x2+=u2*k*dt; }
+      const gap=(x2-wd(b)/2)-(x1+wd(a)/2); let pi1,pi2;
+      if(ty.v===2){ pi1=0; pi2=0; if(!hit&&age>1){ hit=true; const J=6; u1=-J/a; u2=J/b; } }
+      else { pi1=a*v1.v; pi2=b*v2.v; if(!hit&&gap<=0&&u1>u2){ hit=true; const p=a*u1+b*u2; if(ty.v===1){u1=u2=p/(a+b);} else { const n1=((a-b)*u1+2*b*u2)/(a+b), n2=((b-a)*u2+2*a*u1)/(a+b); u1=n1;u2=n2; } } }
+      if(age>7||x1<-80||x2>720) reset();
+      D.line(c,0,150,640,150,P.mut,2);
+      [[x1,a,P.a,u1],[x2,b,P.b,u2]].forEach(o=>{ const w=wd(o[1]); D.rr(c,o[0]-w/2,150-34,w,30,6,o[2]); D.dot(c,o[0]-w/4,150-2,5,P.ink); D.dot(c,o[0]+w/4,150-2,5,P.ink); D.text(c,o[1]+' kg',o[0],150-19,P.bg,11,'center',true);
+        if(Math.abs(o[3])>.01) D.arrow(c,o[0],96,o[0]+o[3]*14,96,o[2],3); D.text(c,f(o[3],2)+' m/s',o[0],78,o[2],12,'center',true); });
+      const bar=(y,lab,p,col)=>{ D.text(c,lab,20,y,P.mut,12); D.line(c,330,y-9,330,y+9,P.mut,1); D.rr(c,p>=0?330:330+p*9,y-7,Math.abs(p)*9,14,3,col); D.text(c,f(p,2),p>=0?336+p*9:324+p*9,y,P.ink,12,p>=0?'left':'right',true); };
+      const pa=a*u1, pb=b*u2; D.text(c,hit?'AFTER':'BEFORE',320,180,P.ink,13,'center',true);
+      bar(206,'p₁ = m₁v₁ (kg·m/s)',pa,P.a); bar(232,'p₂ = m₂v₂',pb,P.b); bar(262,'TOTAL p',pa+pb,P.c);
+      D.text(c,'total before = '+f(pi1+pi2,2)+'   total now = '+f(pa+pb,2),320,296,P.c,13,'center',true);
+      S.cap((ty.v===2?'Both start at rest, so total momentum is <b>0</b> and stays 0: the two carts get equal and opposite momentum (m₁v₁ = −m₂v₂). The lighter cart moves faster. This is <b>recoil</b>, and it is how a rocket works.'
+        :ty.v===1?'The carts stick: one shared velocity v = (m₁v₁ + m₂v₂) / (m₁ + m₂). Momentum is conserved even though some kinetic energy is lost.'
+        :'The carts bounce. Each cart’s momentum changes, but by equal and opposite amounts, so the <span style="color:'+P.c+'">green total bar</span> never changes.')+
+        (ty.v!==2&&v1.v<=v2.v?'<br><i>With these speeds cart 1 never catches cart 2. Make v₁ bigger or v₂ negative.</i>':'<br>This works when the system is <b>closed</b> (no mass in or out) and <b>isolated</b> (no net external force).')); });
+  };
+})();

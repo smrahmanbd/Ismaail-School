@@ -1,0 +1,116 @@
+:root{
+  --bg:#f6f3ec; --card:#fffdf8; --ink:#1f2430; --mut:#667085; --line:#e2dccf;
+  --c1:#2563eb; --c2:#e4572e; --c3:#17a673; --c4:#b7791f; --c5:#8b5cf6;
+  --acc:#2563eb; --ok:#15803d; --bad:#c2410c; --okbg:#e7f6ec; --badbg:#fdeee6;
+  --r:14px; --sh:0 1px 2px rgba(30,30,40,.06),0 6px 20px rgba(30,30,40,.06);
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#14161c; --card:#1d2029; --ink:#eceef3; --mut:#9aa3b5; --line:#313645;
+    --c1:#6ea0ff; --c2:#ff8a65; --c3:#4fd1a1; --c4:#e9b85a; --c5:#b79bff;
+    --ok:#4ade80; --bad:#fb923c; --okbg:#173224; --badbg:#3a2418; --sh:none;}
+}
+body.s-math{--acc:var(--c1)} body.s-physics{--acc:var(--c5)}
+body.s-chemistry{--acc:var(--c3)} body.s-english{--acc:var(--c2)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+a{color:var(--acc)}
+.wrap{max-width:980px;margin:0 auto;padding:0 18px 80px}
+header.top{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:18px 0 8px}
+header.top h1{font-size:1.5rem;margin:0;letter-spacing:-.01em}
+header.top .home{text-decoration:none;font-weight:600;border:1px solid var(--line);
+  padding:6px 12px;border-radius:999px;background:var(--card);color:var(--ink)}
+.sub{color:var(--mut);margin:0 0 18px}
+.tabs{display:flex;gap:8px;position:sticky;top:0;background:var(--bg);padding:10px 0;z-index:5;
+  border-bottom:1px solid var(--line);margin-bottom:18px;overflow-x:auto}
+.tabs button{font:inherit;font-weight:600;border:1px solid var(--line);background:var(--card);
+  color:var(--ink);padding:8px 16px;border-radius:999px;cursor:pointer;white-space:nowrap}
+.tabs button.on{background:var(--acc);border-color:var(--acc);color:#fff}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);
+  box-shadow:var(--sh);padding:20px;margin:0 0 18px}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}
+.tile{display:block;text-decoration:none;color:var(--ink);background:var(--card);
+  border:1px solid var(--line);border-top:6px solid var(--tc);border-radius:var(--r);
+  padding:18px;box-shadow:var(--sh);transition:transform .15s}
+.tile:hover{transform:translateY(-3px)}
+.tile h2{margin:0 0 4px;font-size:1.25rem}
+.tile .date{font-weight:700;color:var(--tc)}
+.tile p{margin:6px 0 0;color:var(--mut);font-size:.93rem}
+.tile .bar{height:8px;background:var(--line);border-radius:9px;margin-top:12px;overflow:hidden}
+.tile .bar i{display:block;height:100%;background:var(--tc);width:0}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px;padding:0;list-style:none}
+.toc a{display:block;text-decoration:none;font-size:.9rem;border:1px solid var(--line);
+  background:var(--card);padding:5px 11px;border-radius:999px;color:var(--ink)}
+.lesson h2{margin:0;font-size:1.3rem;letter-spacing:-.01em}
+.lesson .pg{color:var(--mut);font-size:.88rem;margin:2px 0 12px}
+.big{border-left:5px solid var(--acc);padding:8px 14px;background:color-mix(in srgb,var(--acc) 9%,transparent);
+  border-radius:0 10px 10px 0;font-weight:600;margin:0 0 14px}
+.lesson h3{font-size:.82rem;text-transform:uppercase;letter-spacing:.08em;color:var(--acc);margin:18px 0 6px}
+.lesson ul,.lesson ol{margin:6px 0;padding-left:22px}
+.lesson li{margin:3px 0}
+.ex{background:color-mix(in srgb,var(--ink) 4%,transparent);border-radius:10px;padding:12px 14px}
+.ex b.exq{display:block;margin-bottom:4px}
+.hook{background:color-mix(in srgb,var(--c4) 14%,transparent);border-radius:10px;padding:10px 14px;margin-top:12px}
+.f{font-family:"Cambria Math",Cambria,Georgia,serif;font-size:1.05em;white-space:nowrap}
+table.t{border-collapse:collapse;width:100%;font-size:.94rem;margin:8px 0}
+table.t th,table.t td{border:1px solid var(--line);padding:6px 9px;text-align:left;vertical-align:top}
+table.t th{background:color-mix(in srgb,var(--acc) 10%,transparent)}
+/* animation stage */
+.stage{border:1px solid var(--line);border-radius:12px;overflow:hidden;margin:12px 0;background:var(--card)}
+.stage .ttl{font-weight:700;padding:8px 12px;border-bottom:1px solid var(--line);font-size:.95rem;
+  display:flex;justify-content:space-between;gap:8px;align-items:center}
+.stage canvas{display:block;width:100%;height:auto;touch-action:pan-y}
+.stage .ctl{display:flex;flex-wrap:wrap;gap:10px 18px;padding:10px 12px;border-top:1px solid var(--line);align-items:center}
+.stage label{font-size:.88rem;display:flex;align-items:center;gap:8px;color:var(--mut)}
+.stage label b{color:var(--ink);min-width:3.2em;font-variant-numeric:tabular-nums}
+.stage input[type=range]{width:150px;accent-color:var(--acc)}
+.stage select,.stage button,.btn{font:inherit;font-size:.9rem;border:1px solid var(--line);
+  background:var(--bg);color:var(--ink);border-radius:8px;padding:5px 11px;cursor:pointer}
+.stage button.pri,.btn.pri{background:var(--acc);color:#fff;border-color:var(--acc)}
+.stage .cap{margin:0;padding:9px 12px;border-top:1px solid var(--line);font-size:.93rem;min-height:2.6em}
+.dom{padding:16px 12px;min-height:150px}
+/* quiz */
+.qbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}
+.qbar .chip{font:inherit;font-size:.88rem;border:1px solid var(--line);background:var(--card);color:var(--ink);
+  border-radius:999px;padding:5px 12px;cursor:pointer}
+.qbar .chip.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.qbar select{font:inherit;font-size:.88rem;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:5px 10px}
+.score{margin-left:auto;font-weight:700;font-variant-numeric:tabular-nums}
+.q{padding:16px 18px}
+.q .meta{display:flex;gap:8px;font-size:.78rem;margin-bottom:6px;align-items:center}
+.tag{border-radius:999px;padding:1px 9px;font-weight:700;text-transform:uppercase;letter-spacing:.05em}
+.tag.e{background:var(--okbg);color:var(--ok)} .tag.m{background:color-mix(in srgb,var(--c4) 20%,transparent);color:var(--c4)}
+.tag.h{background:var(--badbg);color:var(--bad)}
+.q .topic{color:var(--mut)}
+.q .stem{font-weight:600;margin:0 0 10px;white-space:pre-line}
+.q .pass{background:color-mix(in srgb,var(--ink) 4%,transparent);border-radius:10px;padding:10px 14px;margin:0 0 10px;font-size:.95rem}
+.opts{display:grid;gap:8px}
+.opts button{font:inherit;text-align:left;border:1px solid var(--line);background:var(--bg);color:var(--ink);
+  border-radius:10px;padding:9px 13px;cursor:pointer}
+.opts button:hover:not(:disabled){border-color:var(--acc)}
+.opts button.ok{background:var(--okbg);border-color:var(--ok);font-weight:600}
+.opts button.no{background:var(--badbg);border-color:var(--bad)}
+.opts button:disabled{cursor:default;opacity:1}
+.why{margin:10px 0 0;padding:10px 14px;border-radius:10px;background:color-mix(in srgb,var(--acc) 8%,transparent);font-size:.95rem}
+.why b{color:var(--acc)}
+.note{color:var(--mut);font-size:.9rem}
+/* english dom animations */
+.tiles{display:flex;flex-wrap:wrap;gap:8px;align-items:center;min-height:54px}
+.tk{padding:7px 12px;border-radius:9px;font-weight:600;border:2px solid transparent;
+  animation:pop .45s both;background:color-mix(in srgb,var(--k,var(--mut)) 16%,transparent);border-color:var(--k,var(--mut))}
+.tk small{display:block;font-size:.66rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--k,var(--mut))}
+@keyframes pop{from{opacity:0;transform:translateY(14px) scale(.9)}to{opacity:1;transform:none}}
+.flash{perspective:900px;max-width:460px;margin:0 auto;height:210px;cursor:pointer}
+.flash .in{position:relative;width:100%;height:100%;transition:transform .55s;transform-style:preserve-3d}
+.flash.flip .in{transform:rotateY(180deg)}
+.flash .side{position:absolute;inset:0;backface-visibility:hidden;border-radius:14px;border:2px solid var(--acc);
+  display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:14px;background:var(--card)}
+.flash .back{transform:rotateY(180deg);background:color-mix(in srgb,var(--acc) 9%,var(--card))}
+.flash .w{font-size:1.9rem;font-weight:800;letter-spacing:-.01em}
+.flash .pos{color:var(--mut);font-style:italic}
+.meter{height:14px;border-radius:9px;background:var(--line);overflow:hidden;margin:6px 0}
+.meter i{display:block;height:100%;background:var(--acc);transition:width .7s}
+mark.hl{background:color-mix(in srgb,var(--hc,var(--c4)) 35%,transparent);color:inherit;border-radius:4px;padding:0 2px;transition:background .5s}
+footer{color:var(--mut);font-size:.85rem;margin-top:30px;text-align:center}
+@media (max-width:560px){.card{padding:15px}.stage input[type=range]{width:110px}}
