@@ -1,13 +1,14 @@
 # Grade 10 · End-of-Term 1 Study Hub
 
-Revision site for four exam subjects. Each subject has:
+Revision site for five exam subjects. Each subject has:
 
 - **Lessons** in plain words: the big idea, an everyday picture of it, what you must know, worked examples, common mistakes and a memory hook.
-- **Animations** you can play with (sliders, menus, step buttons): 37 in total.
+- **Animations** you can play with (sliders, menus, step buttons): 48 in total.
 - **A 100-question quiz**: 30 easy, 50 medium, 20 hard. Every question shows the reason for the right answer after you choose.
 
 | Subject | Exam | Scope |
 |---|---|---|
+| Biology | Sun 27 Dec 2026 | Inspire Biology: Module 7 (Lessons 1–3), Module 8 (all lessons) |
 | English | Mon 28 Dec 2026 | 20 vocabulary words (pg. 79, 88, 98, Unit 3 pg. 113), verb + object + infinitive, adverbs, conditionals, relative clauses, unseen comprehension, narrative and compare-and-contrast writing |
 | Mathematics | Wed 30 Dec 2026 | Big Ideas Math Geometry: 3.5, 4.1, 4.2, 4.3, 4.5, 5.1, 5.2, 5.3, 5.4 |
 | Physics | Thu 31 Dec 2026 | Inspire Physics: Module 7 (Lessons 1–2), Module 8 (Lessons 1–3), Module 9 (Lessons 1–2) |
@@ -31,7 +32,7 @@ Quiz answers are saved only in the browser you use. Nothing is uploaded.
 
 ```
 index.html            hub page
-subject.html          one page for every subject (?s=math | physics | chemistry | english)
+subject.html          one page for every subject (?s=biology | english | math | physics | chemistry)
 css/style.css         styles (light and dark)
 js/core.js            animation stage and drawing helpers
 js/app.js             lesson renderer and quiz engine

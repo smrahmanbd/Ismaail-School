@@ -10,7 +10,7 @@
 <body>
 <div class="wrap">
 <header class="top"><h1>Grade 10 · End-of-Term 1 Study Hub</h1></header>
-<p class="sub">Four subjects. For each one: short, plain explanations, animations you can play with, and 100 quiz questions (30 easy, 50 medium, 20 hard) with the reason behind every answer.</p>
+<p class="sub">Five subjects. For each one: short, plain explanations, animations you can play with, and 100 quiz questions (30 easy, 50 medium, 20 hard) with the reason behind every answer.</p>
 <div class="grid" id="tiles"></div>
 
 <section class="card" style="margin-top:18px">
@@ -30,6 +30,7 @@
 <h2 style="margin-top:0">What the exam covers</h2>
 <table class="t">
 <tr><th>Subject</th><th>Scope from the exam breakdown</th></tr>
+<tr><td><b>Biology</b></td><td>Module 7 Cellular Structure and Function (Lessons 1, 2, 3: cell discovery and theory, the plasma membrane, structures and organelles) · Module 8 Cellular Energy (all lessons: how organisms obtain energy, photosynthesis, cellular respiration)</td></tr>
 <tr><td><b>English</b></td><td>Unseen comprehension · Vocabulary pg. 79, 88, 98 and Unit 3 pg. 113 (20 words) · Grammar pg. 73 verb + object + infinitive, pg. 78 adverbs, pg. 87 conditionals, pg. 125 relative clauses · Skills pg. 64, 75, 89 · Writing: narrative OR compare-and-contrast</td></tr>
 <tr><td><b>Mathematics</b></td><td>3.5 Equations of parallel and perpendicular lines · 4.1 Translations · 4.2 Reflections · 4.3 Rotations · 4.5 Dilations · 5.1 Angles of triangles · 5.2 Congruent polygons · 5.3 SAS · 5.4 Equilateral and isosceles triangles</td></tr>
 <tr><td><b>Physics</b></td><td>Module 7 Gravitation (Lessons 1–2) · Module 8 Rotational Motion (Lessons 1–3) · Module 9 Momentum and Its Conservation (Lessons 1–2)</td></tr>
@@ -43,7 +44,7 @@
 <script src="js/app.js"></script>
 <script>
 (function(){
-  const order=['english','math','physics','chemistry'], col={english:'var(--c2)',math:'var(--c1)',physics:'var(--c5)',chemistry:'var(--c3)'};
+  const order=['biology','english','math','physics','chemistry'], col={biology:'var(--c4)',english:'var(--c2)',math:'var(--c1)',physics:'var(--c5)',chemistry:'var(--c3)'};
   const T=document.getElementById('tiles'), P=document.getElementById('plan');
   let rows='<tr><th>Exam</th><th>Subject</th><th>Days left</th><th>Do this</th></tr>';
   order.forEach(s=>{ const m=SH.meta[s], d=SH.daysTo(m.date), a=SH.store.get('sh-'+s)||{};

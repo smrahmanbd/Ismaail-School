@@ -9,7 +9,7 @@
     --c1:#6ea0ff; --c2:#ff8a65; --c3:#4fd1a1; --c4:#e9b85a; --c5:#b79bff;
     --ok:#4ade80; --bad:#fb923c; --okbg:#173224; --badbg:#3a2418; --sh:none;}
 }
-body.s-math{--acc:var(--c1)} body.s-physics{--acc:var(--c5)}
+body.s-biology{--acc:var(--c4)} body.s-math{--acc:var(--c1)} body.s-physics{--acc:var(--c5)}
 body.s-chemistry{--acc:var(--c3)} body.s-english{--acc:var(--c2)}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}

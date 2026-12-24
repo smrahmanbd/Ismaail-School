@@ -1,6 +1,7 @@
 /* Study Hub app: renders lessons + quiz for one subject (subject.html?s=math) */
 (function(){
   const META = SH.meta = {
+    biology:{name:'Biology',date:'2026-12-27',book:'Inspire Biology — Module 7 (Lessons 1–3) and Module 8',blurb:'Cells, membranes, organelles, photosynthesis, respiration'},
     math:{name:'Mathematics',date:'2026-12-30',book:'Big Ideas Math: Geometry — Ch 3.5, Ch 4, Ch 5',blurb:'Lines, transformations, congruent triangles'},
     physics:{name:'Physics',date:'2026-12-31',book:'Inspire Physics — Modules 7, 8, 9',blurb:'Gravitation, rotational motion, momentum'},
     chemistry:{name:'Chemistry',date:'2027-01-03',book:'Inspire Chemistry — Modules 9 and 10',blurb:'The mole and stoichiometry'},
