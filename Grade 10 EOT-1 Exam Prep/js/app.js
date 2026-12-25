@@ -1,7 +1,7 @@
 /* Study Hub app: renders lessons + quiz for one subject (subject.html?s=math) */
 (function(){
   const META = SH.meta = {
-    biology:{name:'Biology',date:'2026-12-27',book:'Inspire Biology — Module 7 (Lessons 1–3) and Module 8',blurb:'Cells, membranes, organelles, photosynthesis, respiration'},
+    biology:{name:'Biology',date:'2026-12-27',book:'Inspire Biology — Module 7 and Module 8',blurb:'Cells, membranes, cellular transport, photosynthesis, respiration'},
     math:{name:'Mathematics',date:'2026-12-30',book:'Big Ideas Math: Geometry — Ch 3.5, Ch 4, Ch 5',blurb:'Lines, transformations, congruent triangles'},
     physics:{name:'Physics',date:'2026-12-31',book:'Inspire Physics — Modules 7, 8, 9',blurb:'Gravitation, rotational motion, momentum'},
     chemistry:{name:'Chemistry',date:'2027-01-03',book:'Inspire Chemistry — Modules 9 and 10',blurb:'The mole and stoichiometry'},
@@ -10,7 +10,7 @@
   const $=SH.el;
   const store={ get(k){try{return JSON.parse(localStorage.getItem(k)||'null');}catch(e){return null;}},
                 set(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}} };
-  SH.store=store;
+  SH.store=store; SH.key=s=>'sh-'+s+(s==='biology'?'-v2':'');   // bump the suffix when a subject's questions are replaced
   SH.daysTo=function(d){ const a=new Date(d+'T07:30:00+03:00'); return Math.ceil((a-Date.now())/864e5); };
   const sub=new URLSearchParams(location.search).get('s');
   if(!document.getElementById('app')) return;            // index page uses only helpers above
@@ -56,7 +56,7 @@
 
   function rng(seed){ return ()=>{ seed=(seed*1664525+1013904223)>>>0; return seed/4294967296; }; }
   function quiz(host,Q){
-    const key='sh-'+sub; let ans=store.get(key)||{};
+    const key=SH.key(sub); let ans=store.get(key)||{};
     const names={e:'Easy',m:'Medium',h:'Hard'};
     const topics=[...new Set(Q.map(q=>q[1]))];
     let fd='all', ft='all';

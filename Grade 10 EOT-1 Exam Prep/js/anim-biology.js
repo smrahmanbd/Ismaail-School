@@ -3,6 +3,7 @@
   const A=SH.anims, D=SH.draw, f=SH.fmt, TAU=Math.PI*2;
   const ell=(c,x,y,rx,ry,fill,stroke,w,rot)=>{c.beginPath();c.ellipse(x,y,rx,ry,rot||0,0,TAU);if(fill){c.fillStyle=fill;c.fill();}if(stroke){c.strokeStyle=stroke;c.lineWidth=w||2;c.stroke();}};
   const box=(c,P,x,y,w,h,col,t1,t2,on)=>{ D.rr(c,x,y,w,h,10,D.alpha(col,on?.34:.13),col); D.text(c,t1,x+w/2,y+(t2?h/2-9:h/2),P.ink,13,'center',true); if(t2) D.text(c,t2,x+w/2,y+h/2+10,P.mut,11,'center'); };
+  const hs=q=>{const z=Math.sin(q*127.1+11.3)*43758.5453;return z-Math.floor(z);};
   const seg=(t,a,b)=>Math.max(0,Math.min(1,(t-a)/(b-a)));
 
   A.b_scale=function(host){
@@ -63,47 +64,74 @@
         '<b>Carbohydrate chains</b> stick out from proteins on the outer surface like name tags or antennae. They help cells recognise each other and pick up chemical signals.'][s.v]); });
   };
 
-  const ORG=[['membrane','Plasma membrane','Gate and fence: controls what enters and leaves the cell.',1,1],['nucleus','Nucleus','Head office: holds the DNA, the instructions for making proteins. The nucleolus inside makes ribosomes.',1,1],
-    ['ribosome','Ribosomes','Workers on the assembly line: build proteins. Not surrounded by a membrane. Free in the cytoplasm or attached to rough ER.',1,1],['rer','Rough endoplasmic reticulum','Factory floor studded with ribosomes: makes proteins for export or for membranes.',1,1],
-    ['ser','Smooth endoplasmic reticulum','No ribosomes: makes lipids and some carbohydrates; breaks down harmful substances (lots in liver cells).',1,1],['golgi','Golgi apparatus','Post office: modifies, sorts and packages proteins into vesicles for delivery.',1,1],
-    ['mito','Mitochondria','Power plants: convert the energy in food into ATP the cell can use. Folded inner membrane = more surface.',1,1],['lyso','Lysosomes','Recycling and waste crew: vesicles of digestive enzymes that break down worn-out organelles, food particles and invaders.',1,0],
-    ['cent','Centrioles','Bundles of microtubules near the nucleus that help organise cell division.',1,0],['vac','Vacuole','Storage tank for water, food, enzymes and waste. Plant cells have one huge central vacuole; animal cells have small ones, if any.',1,1],
-    ['chl','Chloroplasts','Solar panels: capture light energy and make food by photosynthesis. Contain chlorophyll in stacks of thylakoids.',0,1],['wall','Cell wall','Rigid outer layer of cellulose outside the membrane: supports and protects the plant cell.',0,1],
-    ['cyto','Cytoskeleton','Scaffolding and railway tracks: microtubules and microfilaments give shape, hold organelles in place and move things around.',1,1]];
-  A.b_cell=function(host){
-    const S=SH.stage(host,'Tour of the cell: pick an organelle',{h:360});
-    const ty=S.select('Cell',['Animal cell','Plant cell']), og=S.select('Organelle',ORG.map(o=>o[1]));
-    S.loop((t,dt,P)=>{ const c=S.ctx, pl=ty.v===1, sel=ORG[og.v][0], cx=320, cy=180, pulse=.5+.5*Math.sin(t*5);
-      const on=k=>{ c.globalAlpha=sel===k?1:.3; return sel===k; }, glow=(x,y,r)=>{ if(pulse>0){ c.save(); c.globalAlpha=.25+.3*pulse; ell(c,x,y,r+6+4*pulse,r+6+4*pulse,null,P.b,3); c.restore(); } };
-      if(pl){ on('wall'); D.rr(c,cx-212,cy-152,424,304,26,D.alpha(P.c,.3),P.c); c.lineWidth=6; c.strokeStyle=P.c; c.stroke(); on('membrane'); D.rr(c,cx-200,cy-140,400,280,18,D.alpha(P.a,.08),P.a); }
-      else { on('membrane'); ell(c,cx,cy,205,150,D.alpha(P.a,.08),P.a,sel==='membrane'?5:2.5); }
-      if(on('cyto')||true){ c.globalAlpha=sel==='cyto'?1:.12; for(let i=0;i<9;i++){ const a=i*.7; D.line(c,cx+190*Math.cos(a),cy+130*Math.sin(a),cx+170*Math.cos(a+2.4),cy+120*Math.sin(a+2.4),P.mut,1.2); } }
-      const nx=pl?cx-110:cx-30, ny=pl?cy-60:cy-10;
-      if(pl||true){ on('vac'); if(pl) D.rr(c,cx-40,cy-60,200,150,40,D.alpha(P.a,.3),P.a); else ell(c,cx+120,cy+70,16,13,D.alpha(P.a,.3),P.a,2); if(sel==='vac') glow(pl?cx+60:cx+120,pl?cy+15:cy+70,pl?70:14); }
-      on('nucleus'); ell(c,nx,ny,46,42,D.alpha(P.e,.3),P.e,3); ell(c,nx-8,ny+6,13,13,D.alpha(P.e,.75)); if(sel==='nucleus') glow(nx,ny,44);
-      on('rer'); for(let k=0;k<3;k++){ c.strokeStyle=P.e; c.lineWidth=5; c.beginPath(); c.arc(nx,ny,58+k*11,-.9,.5); c.stroke(); if(sel==='rer'||true) for(let j=0;j<7;j++){ const a=-.9+j*.22; D.dot(c,nx+(63.5+k*11)*Math.cos(a),ny+(63.5+k*11)*Math.sin(a),2,P.d); } }
-      on('ser'); for(let k=0;k<3;k++){ c.strokeStyle=P.b; c.lineWidth=5; c.beginPath(); c.arc(nx,ny,58+k*11,1.9,3.0); c.stroke(); }
-      on('ribosome'); for(let i=0;i<24;i++) D.dot(c,cx-170+((i*89)%340),cy-110+((i*59)%220),sel==='ribosome'?3.6:2.4,P.d);
-      const gx=pl?cx-120:cx+95, gy=pl?cy+85:cy-70; on('golgi'); for(let k=0;k<4;k++){ c.strokeStyle=P.c; c.lineWidth=5; c.beginPath(); c.arc(gx,gy+60,40+k*9,-2.1,-1.05); c.stroke(); } D.dot(c,gx+36,gy+6,5,P.c); D.dot(c,gx+44,gy-8,4,P.c); if(sel==='golgi') glow(gx,gy+5,34);
-      on('mito'); (pl?[[cx+150,cy-105,.3],[cx-150,cy+20,1.2]]:[[cx+120,cy-10,.4],[cx-140,cy+50,-.5],[cx-20,cy+105,.1]]).forEach(m=>{ ell(c,m[0],m[1],26,12,D.alpha(P.b,.45),P.b,2,m[2]); c.save(); c.translate(m[0],m[1]); c.rotate(m[2]); c.strokeStyle=P.b; c.lineWidth=1.5; c.beginPath(); for(let i=-4;i<=4;i++) c.lineTo(i*5,(i%2?7:-7)); c.stroke(); c.restore(); if(sel==='mito') glow(m[0],m[1],22); });
-      if(!pl){ on('lyso'); [[cx+40,cy+85],[cx-110,cy-85]].forEach(l=>{ ell(c,l[0],l[1],11,11,D.alpha(P.d,.7),P.d,2); if(sel==='lyso') glow(l[0],l[1],10); });
-        on('cent'); D.rr(c,cx+38,cy+6,22,8,2,P.ink); D.rr(c,cx+45,cy+18,8,22,2,P.ink); if(sel==='cent') glow(cx+49,cy+20,18); }
-      else { on('chl'); [[cx-150,cy-120,.2],[cx+20,cy-105,-.2],[cx+150,cy+110,.4],[cx-60,cy+115,0]].forEach(m=>{ ell(c,m[0],m[1],30,14,D.alpha(P.c,.6),P.c,2,m[2]); for(let i=-1;i<=1;i++) D.rr(c,m[0]+i*15-4,m[1]-6,8,12,2,P.c); if(sel==='chl') glow(m[0],m[1],26); }); }
-      c.globalAlpha=1; const o=ORG[og.v], here=pl?o[4]:o[3];
-      S.cap('<b>'+o[1]+'</b>'+(here?'':' — <span style="color:'+P.b+'"><b>not found in '+(pl?'plant':'animal')+' cells</b></span>. Switch to the '+(pl?'animal':'plant')+' cell to see it.')+'<br>'+o[2]+
-        '<br><span style="color:'+P.mut+'">Plant cells only: cell wall, chloroplasts, one large central vacuole. Animal cells only: centrioles, and lysosomes are common.</span>'); });
+  A.b_diff=function(host){
+    const S=SH.stage(host,'Diffusion: particles spread from crowded to less crowded',{h:320});
+    const sp=S.slider('temperature',0.5,2.5,1,0.25,v=>v<1?'cool':v>1.5?'hot':'warm'); let ps=[];
+    const reset=()=>{ ps=[]; for(let i=0;i<70;i++){ const a=Math.random()*TAU; ps.push({x:40+Math.random()*250,y:50+Math.random()*190,vx:Math.cos(a),vy:Math.sin(a)}); } };
+    S.button('Start again',reset,true); reset();
+    S.loop((t,dt,P)=>{ const c=S.ctx, x0=30,x1=610,y0=40,y1=250,xm=320; let L=0;
+      D.rr(c,x0,y0,x1-x0,y1-y0,8,D.alpha(P.a,.07),P.mut); for(let y=y0;y<y1;y+=42){ D.line(c,xm,y,xm,Math.min(y1,y+16),P.d,5); }
+      D.text(c,'membrane with openings',xm,y0-12,P.d,11,'center',true);
+      ps.forEach(q=>{ if(S.playing){ const v=170*sp.v*dt, nx=q.x+q.vx*v, ny=q.y+q.vy*v; if(Math.random()<.04){ const a=Math.random()*TAU; q.vx=Math.cos(a); q.vy=Math.sin(a); }
+          if((q.x-xm)*(nx-xm)<0 && ((ny-y0)%42)<16) q.vx=-q.vx; else q.x=nx; q.y=ny;
+          if(q.x<x0+6){q.x=x0+6;q.vx=Math.abs(q.vx);} if(q.x>x1-6){q.x=x1-6;q.vx=-Math.abs(q.vx);} if(q.y<y0+6){q.y=y0+6;q.vy=Math.abs(q.vy);} if(q.y>y1-6){q.y=y1-6;q.vy=-Math.abs(q.vy);} }
+        if(q.x<xm) L++; D.dot(c,q.x,q.y,5,P.b,P.bg); });
+      const R=ps.length-L; D.text(c,'left side: '+L,170,274,P.ink,14,'center',true); D.text(c,'right side: '+R,470,274,P.ink,14,'center',true);
+      D.rr(c,30,290,580,14,7,P.line); D.rr(c,30,290,580*L/ps.length,14,7,D.alpha(P.b,.8));
+      const eq=Math.abs(L-R)<=10;
+      S.cap((eq?'<b>Dynamic equilibrium:</b> the two sides are about equal. Particles still cross both ways all the time, but there is no overall change.':'<b>Net movement is to the right</b>, from high concentration to low concentration. No particle “knows” where to go: each moves at random, and more of them happen to leave the crowded side.')+
+        '<br><b>Diffusion</b> needs no energy from the cell (passive transport). It is faster when it is hotter, when the difference in concentration is bigger, and when pressure is higher.'); });
   };
 
-  A.b_protein=function(host){
-    const S=SH.stage(host,'How a protein is made and shipped out of the cell',{h:260});
-    const ST=[[16,'Nucleus','holds the DNA plans','The instructions for a protein are copied from DNA in the <b>nucleus</b> and leave through a nuclear pore.','e'],[140,'Ribosome + rough ER','build the protein','A <b>ribosome</b> attached to the <b>rough ER</b> reads the instructions and joins amino acids into a protein, which enters the ER.','d'],
-      [264,'Vesicle','small membrane bag','A piece of ER membrane pinches off as a <b>vesicle</b> carrying the protein.','a'],[388,'Golgi apparatus','modifies, sorts, packs','The <b>Golgi apparatus</b> modifies the protein, sorts it and packs it into a new vesicle, like a post office.','c'],[512,'Plasma membrane','releases it','The vesicle joins the <b>plasma membrane</b> and the protein is released outside the cell (or becomes part of the membrane).','b']];
-    S.loop((t,dt,P)=>{ const c=S.ctx, T=(t%12.5)/2.5, k=Math.min(4,Math.floor(T)), u=SH.ease(seg(T-k,.35,1));
-      ST.forEach((s,i)=>{ box(c,P,s[0],90,112,70,P[s[4]],'',null,i===k); D.text(c,s[1],s[0]+56,116,P.ink,i===1?10:11,'center',true); D.text(c,s[2],s[0]+56,136,P.mut,10,'center'); D.text(c,String(i+1),s[0]+56,74,i===k?P.b:P.mut,14,'center',true);
-        if(i<4) D.arrow(c,s[0]+113,125,ST[i+1][0]-1,125,i<k?P.b:P.line,2.5); });
-      const x=ST[k][0]+56+(k<4?(124)*u:0), y=176+(k===4?40*u:0); D.dot(c,x,y,9,P.b,P.bg); D.text(c,k===0?'instructions':k===1?'new protein':'protein',x,y+20,P.b,11,'center',true);
-      if(k===4&&u>.6) D.text(c,'OUTSIDE THE CELL',568,246,P.mut,10,'center',true);
-      S.cap('<b>Step '+(k+1)+':</b> '+ST[k][3]+'<br><span style="color:'+P.mut+'">Order to remember: Nucleus → Ribosome → Rough ER → Golgi → Membrane.</span>'); });
+  A.b_osm=function(host){
+    const S=SH.stage(host,'Osmosis: which way does the water go?',{h:340});
+    const so=S.select('Solution around the cell',['Isotonic (same concentration)','Hypotonic (less solute outside)','Hypertonic (more solute outside)']), ct=S.select('Cell',['Animal cell (red blood cell)','Plant cell']);
+    let sz=1;
+    S.loop((t,dt,P)=>{ const c=S.ctx, cx=210, cy=165, v=so.v, tg=[1,1.28,.7][v]; sz+=(tg-sz)*Math.min(1,dt*1.2); const pl=ct.v===1;
+      D.rr(c,20,20,380,290,12,D.alpha(P.a,.1),P.a); const nOut=[26,8,60][v];
+      for(let i=0;i<nOut;i++){ const x=30+((i*97+13)%360), y=30+((i*61+7)%270); if(Math.hypot(x-cx,y-cy)>(pl?150:118)) D.dot(c,x+2*Math.sin(t+i),y+2*Math.cos(t*1.2+i),3.5,P.b); }
+      if(pl){ D.rr(c,cx-105,cy-85,210,170,14,D.alpha(P.c,.25),P.c); c.lineWidth=5; c.strokeStyle=P.c; c.stroke(); const w=188*Math.min(1,sz), h=150*Math.min(1,sz); D.rr(c,cx-w/2,cy-h/2,w,h,12,D.alpha(P.a,.3),P.a);
+        const vw=w*.6*(sz>1?1.1:sz), vh=h*.6*(sz>1?1.1:sz); D.rr(c,cx-vw/2,cy-vh/2,vw,vh,14,D.alpha(P.a,.45)); D.text(c,'vacuole',cx,cy,P.ink,11,'center'); for(let i=0;i<10;i++) D.dot(c,cx-w/2+10+((i*53)%Math.max(1,w-20)),cy-h/2+8+((i*31)%Math.max(1,h-16)),3,P.b); }
+      else { const r=82*sz; ell(c,cx,cy,r,r*.92,D.alpha(P.b,.22),P.b,3); for(let i=0;i<12;i++){ const a=i*2.4, rr=r*.75*((i*37%10)/10); D.dot(c,cx+rr*Math.cos(a),cy+rr*Math.sin(a),3.5,P.b); } }
+      if(v>0) for(let i=0;i<6;i++){ const a=i*TAU/6+.4, r1=pl?150:130, r2=pl?112:96, u=(t*.8+i*.17)%1, ra=v===1?r1+(r2-r1)*u:r2+(r1-r2)*u, rb=ra+(v===1?-16:16); D.arrow(c,cx+ra*Math.cos(a),cy+ra*.8*Math.sin(a),cx+rb*Math.cos(a),cy+rb*.8*Math.sin(a),P.a,3); }
+      D.dot(c,420,40,4,P.b); D.text(c,'solute particle (cannot cross)',432,40,P.mut,11); D.arrow(c,412,62,428,62,P.a,3); D.text(c,'water movement',436,62,P.mut,11);
+      const res=[['No net movement of water','The cell keeps its normal shape.'],pl?['Water moves INTO the cell','The vacuole fills and pushes','on the wall: turgor pressure.','The plant is firm.']:['Water moves INTO the cell','The cell swells and may burst.'],
+        pl?['Water moves OUT of the cell','The membrane pulls away','from the cell wall.','The plant wilts.']:['Water moves OUT of the cell','The cell shrivels.']][v];
+      res.forEach((r,i)=>D.text(c,r,412,120+i*24,i?P.ink:P.a,i?12:14,'left',!i));
+      S.cap('<b>Osmosis</b> is the diffusion of <b>water</b> across a selectively permeable membrane. Water moves toward the side with <b>more solute</b> (less water). '+
+        ['<b>Isotonic:</b> same concentration inside and outside, so water enters and leaves at the same rate.','<b>Hypotonic solution:</b> lower solute concentration outside than inside the cell. hyp<b>O</b> → the cell swells like an <b>O</b>.','<b>Hypertonic solution:</b> higher solute concentration outside than inside. Water leaves and the cell shrinks.'][v]); });
+  };
+
+  A.b_active=function(host){
+    const S=SH.stage(host,'Getting through the membrane: with and without energy',{h:330});
+    const md=S.select('Show',['Facilitated diffusion (no energy)','Active transport: the Na⁺/K⁺ pump (uses ATP)','Endocytosis (taking in large particles)','Exocytosis (releasing large particles)']);
+    S.loop((t,dt,P)=>{ const c=S.ctx, yT=130, yB=190, v=md.v, mem=(gapX,gapW)=>{ D.rr(c,10,yT,gapX-gapW/2-10,yB-yT,6,D.alpha(P.d,.3),P.d); D.rr(c,gapX+gapW/2,yT,630-gapX-gapW/2,yB-yT,6,D.alpha(P.d,.3),P.d); };
+      D.text(c,'OUTSIDE the cell',14,16,P.mut,11,'left',true); D.text(c,'INSIDE the cell',14,316,P.mut,11,'left',true);
+      if(v===0){ mem(320,60); D.rr(c,290,yT-10,22,yB-yT+20,8,D.alpha(P.e,.7),P.e); D.rr(c,328,yT-10,22,yB-yT+20,8,D.alpha(P.e,.7),P.e); D.text(c,'channel protein',352,yB+24,P.e,12,'left',true);
+        for(let i=0;i<34;i++) D.dot(c,26+hs(i)*590+3*Math.sin(t*2+i),30+hs(i+50.5)*78+3*Math.cos(t*2.3+i),5,P.b,P.bg);
+        for(let i=0;i<6;i++) D.dot(c,40+hs(i+7.7)*400,215+hs(i+90.1)*80,5,P.b,P.bg);
+        for(let k=0;k<3;k++){ const u=(t*.45+k/3)%1; D.dot(c,320,yT-26+u*(yB-yT+60),5,P.b,P.bg); }
+        D.text(c,'HIGH concentration',560,60,P.b,12,'center',true); D.text(c,'LOW concentration',560,260,P.b,12,'center',true); D.arrow(c,470,100,470,225,P.b,3);
+        S.cap('<b>Facilitated diffusion:</b> ions and small molecules such as sugars cannot cross the lipid layer, so they diffuse through <b>transport proteins</b> (channel proteins or carrier proteins). They still move <b>down</b> the concentration gradient, from high to low, so the cell spends <b>no energy</b>. It is passive transport.'); }
+      else if(v===1){ mem(320,90); const T=t%8, flip=SH.ease(seg(T,2,3))-SH.ease(seg(T,6,7)), tw=12+34*flip, bw=46-34*flip;
+        D.poly(c,[[320-tw-18,yT-12],[320-tw,yT-12],[320-bw,yB+12],[320-bw-18,yB+12]],D.alpha(P.e,.7),P.e,2); D.poly(c,[[320+tw+18,yT-12],[320+tw,yT-12],[320+bw,yB+12],[320+bw+18,yB+12]],D.alpha(P.e,.7),P.e,2);
+        const ion=(x,y,lab,col)=>{ D.dot(c,x,y,10,col,P.bg); D.text(c,lab,x,y+.5,P.bg,8.5,'center',true); };
+        for(let i=0;i<9;i++) ion(60+((i*67)%200),40+((i*41)%60),'Na⁺',P.b); for(let i=0;i<2;i++) ion(470+i*70,60+i*24,'K⁺',P.c);
+        for(let i=0;i<7;i++) ion(400+((i*59)%200),230+((i*37)%70),'K⁺',P.c); ion(90,260,'Na⁺',P.b); ion(170,290,'Na⁺',P.b);
+        const na=SH.ease(seg(T,0,1.6)), naOut=SH.ease(seg(T,3,4)), kIn=SH.ease(seg(T,4,5.6)), kOut=SH.ease(seg(T,7,8));
+        const mv=(a,b,o,u1,u2)=>a+(b-a)*u1+(o-b)*u2;
+        if(T<4) [-1,0,1].forEach(i=>ion(mv(200+i*16,320+i*19,320+i*34,na,naOut),mv(yB+80,160,yT-70,na,naOut),'Na⁺',P.b));
+        if(T>=4) [-1,1].forEach(i=>ion(mv(440+i*14,320+i*12,320+i*34,kIn,kOut),mv(70,160,yB+80,kIn,kOut),'K⁺',P.c));
+        if(T>1.4&&T<3.2){ D.text(c,'ATP → ADP + P',430,yB+34,P.d,13,'left',true); D.arrow(c,428,yB+34,372,yB+10,P.d,2.5); }
+        D.text(c,['① Three Na⁺ from inside bind to the pump','② ATP is used: the pump changes shape','③ The three Na⁺ are released OUTSIDE','④ Two K⁺ from outside bind','⑤ The pump flips back','⑥ The two K⁺ are released INSIDE'][T<1.6?0:T<3?1:T<4?2:T<5.6?3:T<7?4:5],320,304,P.ink,14,'center',true);
+        S.cap('<b>Active transport</b> moves substances <b>against</b> the concentration gradient, from low to high, so it needs <b>energy</b> (ATP) and a carrier protein called a <b>pump</b>. The sodium–potassium pump moves <b>3 Na⁺ out</b> and <b>2 K⁺ in</b> for each ATP. Notice Na⁺ is already crowded outside and K⁺ inside: the pump pushes each one “uphill”.'); }
+      else{ const endo=v===2, T=(t%7)/7, u0=endo?T:1-T, dip=SH.ease(seg(u0,.1,.5)), off=SH.ease(seg(u0,.55,.95)), r=30, yM=150;
+        if(off<=0){ D.line(c,10,yM,320-r,yM,P.d,6); D.line(c,320+r,yM,630,yM,P.d,6); if(dip>0){ c.strokeStyle=P.d; c.lineWidth=6; c.beginPath(); c.moveTo(320-r,yM); c.lineTo(320-r,yM+dip*34); c.arc(320,yM+dip*34,r,Math.PI,0,true); c.lineTo(320+r,yM); c.stroke(); } else D.line(c,320-r,yM,320+r,yM,P.d,6);
+          D.dot(c,320,yM-26+dip*58,11,P.b,P.bg); }
+        else { D.line(c,10,yM,630,yM,P.d,6); const vy=yM+34+off*70; ell(c,320,vy,r,r,D.alpha(P.d,.15),P.d,6); D.dot(c,320,vy,11,P.b,P.bg); D.text(c,'vesicle',362,vy,P.d,12,'left',true); }
+        D.text(c,'plasma membrane',70,yM-14,P.d,11,'left',true); D.arrow(c,470,endo?70:250,470,endo?250:70,P.b,3); D.text(c,endo?'IN':'OUT',484,160,P.b,15,'left',true);
+        S.cap(endo?'<b>Endocytosis:</b> the plasma membrane folds in around a large particle (or a droplet), then pinches off inside the cell as a <b>vesicle</b>. The substance never crosses the membrane itself; the membrane wraps it up. Needs energy.'
+          :'<b>Exocytosis:</b> a vesicle inside the cell moves to the plasma membrane, joins it and opens, releasing its contents <b>outside</b>. Cells use it to get rid of wastes and to secrete substances such as hormones. Needs energy.'); } });
   };
 
   A.b_atp=function(host){
