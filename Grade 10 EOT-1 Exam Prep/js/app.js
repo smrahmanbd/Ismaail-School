@@ -18,7 +18,7 @@
   if(!m){ app.innerHTML='<p>Unknown subject. <a href="index.html">Back to the hub</a></p>'; return; }
   document.body.classList.add('s-'+sub); document.title=m.name+' — Grade 10 EOT-1 Study Hub';
   const load=src=>new Promise((res,rej)=>{const s=document.createElement('script');s.src=src;s.onload=res;s.onerror=()=>rej(src);document.head.appendChild(s);});
-  Promise.all([load('js/anim-'+sub+'.js'),load('data/'+sub+'-lessons.js'),load('data/'+sub+'-q.js'),load('data/'+sub+'-w.js').catch(()=>{})]).then(render)
+  Promise.all([load('js/anim-'+sub+'.js'),load('data/'+sub+'-lessons.js'),load('data/'+sub+'-q.js'),load('data/'+sub+'-w.js').catch(()=>{}),load('data/'+sub+'-x.js').catch(()=>{})]).then(render)
     .catch(e=>{app.innerHTML='<p>Could not load '+e+'</p>';});
 
   function render(){
@@ -28,7 +28,8 @@
     const top=$('header','top','<a class="home" href="index.html">← Hub</a><h1>'+m.name+'</h1>');
     app.appendChild(top);
     app.appendChild($('p','sub',m.book+' · Exam '+new Date(m.date+'T12:00:00').toDateString()+(d>0?' · <b>'+d+' day'+(d>1?'s':'')+' to go</b>':'')));
-    const Wr=(SH.written&&SH.written[sub])||[];
+    const Wr=((SH.written&&SH.written[sub])||[]).slice();
+    ((SH.extra&&SH.extra[sub])||[]).forEach(g=>g.items.forEach(x=>Wr.push({t:g.t,v:g.v,d:x[0],b:x[1],q:x[2],a:'<p>'+x[3]+'</p>',w:'<p>'+x[4]+'</p>',p:x[5]})));
     const tabs=$('div','tabs'); const bL=$('button','on','Learn ('+L.length+' lessons)'), bQ=$('button','','Quiz ('+Q.length+' questions)'), bW=$('button','','Written Q&A ('+Wr.length+')');
     tabs.append(bL,bQ); if(Wr.length) tabs.append(bW); app.appendChild(tabs);
     const pL=$('section'), pQ=$('section'), pW=$('section'); pQ.hidden=true; pW.hidden=true; app.append(pL,pQ,pW);
@@ -61,16 +62,17 @@
   function written(host,Wr,L){
     const key=SH.key(sub)+'-w'; let st=store.get(key)||{};
     const lessonOf=v=>{ const l=L.find(x=>(x.anims||[]).includes(v)); return l?l.id:null; };
-    host.appendChild($('div','card','<b>How to use this tab.</b> These are the kind of questions where you must write the answer yourself. Read the question, <b>write your answer on paper</b>, then press “Show model answer”. Compare, read the “Why” box until the idea feels obvious, and watch the short clip. Mark each one honestly.'));
+    host.appendChild($('div','card','<b>How to use this tab.</b> These are the kind of questions where you must write the answer yourself. The <b>core set</b> has 30 mixed questions; the <b>lesson practice</b> set adds 3 easy, 3 medium and 3 hard questions for every lesson, each tagged with the thinking skill it trains (Remember, Understand, Apply, Analyze, Evaluate, Create). Read the question, <b>write your answer on paper</b>, then press “Show model answer”. Compare, read the “Why” box until the idea feels obvious, and watch the short clip. Mark each one honestly.'));
     const bar=$('div','qbar'); host.appendChild(bar);
-    const topics=[...new Set(Wr.map(w=>w.t))]; let ft='all';
+    const topics=[...new Set(Wr.map(w=>w.t))]; let ft='all', fl='all'; const LV={e:'Easy',m:'Medium',h:'Hard'};
+    const core=Wr.filter(w=>!w.d).length, lv=$('select'); lv.innerHTML='<option value="all">All '+Wr.length+' questions</option><option value="core">Core set ('+core+')</option>'+['e','m','h'].map(k=>'<option value="'+k+'">Lesson practice: '+LV[k]+' ('+Wr.filter(w=>w.d===k).length+')</option>').join(''); lv.onchange=()=>{fl=lv.value;list();}; bar.appendChild(lv);
     const sel=$('select'); sel.innerHTML='<option value="all">All topics</option>'+topics.map(t=>'<option>'+t+'</option>').join(''); sel.onchange=()=>{ft=sel.value;list();}; bar.appendChild(sel);
     const sc=$('span','score'); bar.appendChild(sc); const box=$('div'); host.appendChild(box);
     const score=()=>{ let g=0,r=0; for(const k in st){ if(st[k]===1) g++; else if(st[k]===2) r++; } sc.textContent='Got it: '+g+' · Revise again: '+r+' · of '+Wr.length; };
     const plain=h=>{ const d=document.createElement('div'); d.innerHTML=h; return d.textContent; };
     function list(){ box.innerHTML=''; let lastP=null;
-      Wr.forEach((w,i)=>{ if(ft!=='all'&&w.t!==ft) return;
-        const c=$('div','card q wq'); c.appendChild($('div','meta','<span class="tag w">Written</span><span class="topic">W'+(i+1)+' · '+w.t+'</span><span class="mk"></span>'));
+      Wr.forEach((w,i)=>{ if(ft!=='all'&&w.t!==ft) return; if(fl!=='all'&&(fl==='core'?!!w.d:w.d!==fl)) return;
+        const c=$('div','card q wq'); c.appendChild($('div','meta',(w.d?'<span class="tag '+w.d+'">'+LV[w.d]+'</span><span class="tag w">'+w.b+'</span>':'<span class="tag w">Core</span>')+'<span class="topic">W'+(i+1)+' · '+w.t+'</span><span class="mk"></span>'));
         if(w.p&&SH.passages&&SH.passages[w.p]){ const d=$('details','pass','<summary style="cursor:pointer;font-weight:600">'+(lastP===w.p?'Show the passage again':'Read the passage first')+'</summary><div style="margin-top:8px">'+SH.passages[w.p]+'</div>'); d.open=lastP!==w.p; lastP=w.p; c.appendChild(d); } else lastP=null;
         c.appendChild($('p','stem',w.q));
         const btn=$('button','btn pri','Show model answer'); c.appendChild(btn); const ans=$('div','wa'); ans.hidden=true; c.appendChild(ans);
