@@ -5,6 +5,7 @@ Revision site for five exam subjects. Each subject has:
 - **Lessons** in plain words: the big idea, an everyday picture of it, what you must know, worked examples, common mistakes and a memory hook.
 - **Animations** you can play with (sliders, menus, step buttons): 49 in total.
 - **A 100-question quiz**: 30 easy, 50 medium, 20 hard. Every question shows the reason for the right answer after you choose.
+- **30 written (non-multiple-choice) questions** per subject: a model answer, an intuitive “why” explanation, a step-by-step player for calculations and proofs, an optional read-aloud button, and a short silent video clip (49 clips in `vid/`, recorded from the animations).
 
 | Subject | Exam | Scope |
 |---|---|---|
@@ -38,6 +39,8 @@ js/core.js            animation stage and drawing helpers
 js/app.js             lesson renderer and quiz engine
 js/anim-*.js          animations for each subject
 data/*-lessons.js     lesson text
+data/*-w.js           written questions: {t: topic, q: question, a: model answer, w: why, s: steps, v: video/animation id, p: passage}
+vid/*.mp4             short clips, one per animation (made with tools outside this repo)
 data/*-q.js           quiz questions: [difficulty, topic, question, [correct, wrong, wrong, wrong], explanation]
 ```
 

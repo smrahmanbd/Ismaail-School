@@ -21,10 +21,11 @@ window.SH = { anims:{}, lessons:{}, questions:{} };
       cv.setAttribute('role','img'); cv.setAttribute('aria-label',title); box.appendChild(cv);
     }
     const ctl=$('div','ctl'); const cap=$('p','cap'); box.appendChild(ctl); box.appendChild(cap); host.appendChild(box);
-    const S={W,H,ctx,cv,body,t:0,playing:true,dirty:true};
+    const S={W,H,ctx,cv,body,t:0,playing:true,dirty:true,id:SH._cur||'',title,sliders:[],selects:[],filming:false};
+    (SH.stages=SH.stages||[]).push(S);
     let draw=null, vis=false, raf=0, last=0;
     function frame(now){
-      raf=0; if(!vis) return;
+      raf=0; if(!vis||S.filming) return;
       const dt=Math.min(0.05,(now-last)/1000||0); last=now;
       if(S.playing) S.t+=dt;
       if(draw && (S.playing||S.dirty)){ S.dirty=false; ctx.clearRect(0,0,W,H); ctx.lineJoin='round'; ctx.lineCap='round'; draw(S.t,dt,SH.pal()); }
@@ -35,17 +36,20 @@ window.SH = { anims:{}, lessons:{}, questions:{} };
     else vis=true;
     S.loop = fn => { draw=fn; kick(); };
     S.cap = html => { cap.innerHTML=html; };
+    S.capText = () => cap.innerText;
+    S.step = dt => { if(!draw) return; S.t+=dt; ctx.clearRect(0,0,W,H); ctx.lineJoin='round'; ctx.lineCap='round'; draw(S.t,dt,SH.pal()); };   // used to record the video clips
     S.redraw = () => { S.dirty=true; };
     S.slider = (label,min,max,val,step,fmt) => {
       const l=$('label'); const b=$('b'); const i=$('input'); i.type='range'; i.min=min; i.max=max; i.step=step||1; i.value=val;
       const f=fmt||(v=>v); const r={v:+val, on:null};
       const up=()=>{ r.v=+i.value; b.textContent=f(r.v); S.dirty=true; if(r.on) r.on(r.v); };
       i.addEventListener('input',up); l.append(label+' ',i,b); ctl.appendChild(l); b.textContent=f(r.v);
-      r.set=v=>{i.value=v;up();}; return r;
+      r.set=v=>{i.value=v;up();}; r.min=+min; r.max=+max; S.sliders.push(r); return r;
     };
     S.select = (label,opts) => {
       const l=$('label'); const s=$('select'); opts.forEach((o,k)=>{const op=$('option'); op.value=k; op.textContent=o; s.appendChild(op);});
       const r={v:0,on:null}; s.addEventListener('change',()=>{ r.v=+s.value; S.dirty=true; S.t=0; if(r.on) r.on(r.v); });
+      r.set=v=>{ s.value=v; r.v=+v; S.dirty=true; S.t=0; if(r.on) r.on(r.v); }; r.n=opts.length; S.selects.push(r);
       l.append(label+' ',s); ctl.appendChild(l); return r;
     };
     S.button = (label,fn,pri) => { const b=$('button',pri?'pri':''); b.textContent=label; b.addEventListener('click',()=>{fn(); S.dirty=true;}); ctl.appendChild(b); return b; };

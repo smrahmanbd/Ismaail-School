@@ -114,3 +114,19 @@ table.t th{background:color-mix(in srgb,var(--acc) 10%,transparent)}
 mark.hl{background:color-mix(in srgb,var(--hc,var(--c4)) 35%,transparent);color:inherit;border-radius:4px;padding:0 2px;transition:background .5s}
 footer{color:var(--mut);font-size:.85rem;margin-top:30px;text-align:center}
 @media (max-width:560px){.card{padding:15px}.stage input[type=range]{width:110px}}
+
+/* written Q&A */
+.tag.w{background:color-mix(in srgb,var(--acc) 16%,transparent);color:var(--acc)}
+.wq .mk{margin-left:auto;font-weight:700}.wq .mk.g{color:var(--ok)}.wq .mk.r{color:var(--bad)}
+.wa h4{margin:0 0 6px;font-size:.82rem;text-transform:uppercase;letter-spacing:.07em;color:var(--acc);display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.wa h4 .btn{text-transform:none;letter-spacing:0;font-weight:600}
+.wa>div{margin-top:12px;border-radius:10px;padding:12px 14px}
+.ma{background:color-mix(in srgb,var(--ok) 9%,transparent);border-left:4px solid var(--ok)}
+.why2{background:color-mix(in srgb,var(--c4) 13%,transparent);border-left:4px solid var(--c4)}
+.steps{background:color-mix(in srgb,var(--ink) 4%,transparent)}
+.steps ol{margin:0;padding-left:22px}.steps li{opacity:.12;transition:opacity .5s,background .5s;margin:3px 0;padding:2px 6px;border-radius:6px}
+.steps li.on{opacity:1}.steps li.now{background:color-mix(in srgb,var(--acc) 18%,transparent)}
+.pbar{height:5px;background:var(--line);border-radius:5px;margin-top:8px;overflow:hidden}.pbar i{display:block;height:100%;width:0;background:var(--acc);transition:width .5s}
+.vid{background:color-mix(in srgb,var(--ink) 4%,transparent)}.vid video{display:block;width:100%;max-width:640px;border-radius:8px;border:1px solid var(--line);background:#fff}
+.wrow{display:flex;flex-wrap:wrap;gap:8px;padding:0 !important}
+.ma p,.why2 p{margin:0 0 6px}.ma p:last-child,.why2 p:last-child{margin:0}

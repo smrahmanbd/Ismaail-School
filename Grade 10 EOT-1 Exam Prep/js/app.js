@@ -18,7 +18,7 @@
   if(!m){ app.innerHTML='<p>Unknown subject. <a href="index.html">Back to the hub</a></p>'; return; }
   document.body.classList.add('s-'+sub); document.title=m.name+' — Grade 10 EOT-1 Study Hub';
   const load=src=>new Promise((res,rej)=>{const s=document.createElement('script');s.src=src;s.onload=res;s.onerror=()=>rej(src);document.head.appendChild(s);});
-  Promise.all([load('js/anim-'+sub+'.js'),load('data/'+sub+'-lessons.js'),load('data/'+sub+'-q.js')]).then(render)
+  Promise.all([load('js/anim-'+sub+'.js'),load('data/'+sub+'-lessons.js'),load('data/'+sub+'-q.js'),load('data/'+sub+'-w.js').catch(()=>{})]).then(render)
     .catch(e=>{app.innerHTML='<p>Could not load '+e+'</p>';});
 
   function render(){
@@ -28,12 +28,15 @@
     const top=$('header','top','<a class="home" href="index.html">← Hub</a><h1>'+m.name+'</h1>');
     app.appendChild(top);
     app.appendChild($('p','sub',m.book+' · Exam '+new Date(m.date+'T12:00:00').toDateString()+(d>0?' · <b>'+d+' day'+(d>1?'s':'')+' to go</b>':'')));
-    const tabs=$('div','tabs'); const bL=$('button','on','Learn ('+L.length+' lessons)'), bQ=$('button','','Quiz ('+Q.length+' questions)');
-    tabs.append(bL,bQ); app.appendChild(tabs);
-    const pL=$('section'), pQ=$('section'); pQ.hidden=true; app.append(pL,pQ);
-    const show=q=>{pQ.hidden=!q;pL.hidden=q;bQ.classList.toggle('on',q);bL.classList.toggle('on',!q);window.scrollTo(0,0);};
-    bL.onclick=()=>show(false); bQ.onclick=()=>show(true);
-    if(location.hash==='#quiz') show(true);
+    const Wr=(SH.written&&SH.written[sub])||[];
+    const tabs=$('div','tabs'); const bL=$('button','on','Learn ('+L.length+' lessons)'), bQ=$('button','','Quiz ('+Q.length+' questions)'), bW=$('button','','Written Q&A ('+Wr.length+')');
+    tabs.append(bL,bQ); if(Wr.length) tabs.append(bW); app.appendChild(tabs);
+    const pL=$('section'), pQ=$('section'), pW=$('section'); pQ.hidden=true; pW.hidden=true; app.append(pL,pQ,pW);
+    const panes=[[bL,pL],[bQ,pQ],[bW,pW]];
+    const show=k=>{ k=+k||0; panes.forEach((p,i)=>{p[1].hidden=i!==k;p[0].classList.toggle('on',i===k);}); window.scrollTo(0,0); };
+    bL.onclick=()=>show(0); bQ.onclick=()=>show(1); bW.onclick=()=>show(2);
+    if(location.hash==='#quiz') show(1); if(location.hash==='#written') show(2);
+    SH.goLesson=id=>{ show(0); const e=document.getElementById(id); if(e) e.scrollIntoView(); };
     /* lessons */
     const toc=$('ul','toc'); pL.appendChild(toc);
     L.forEach(ls=>{
@@ -48,10 +51,46 @@
       if(ls.hook) h+='<div class="hook">🧠 <b>Remember it:</b> '+ls.hook+'</div>';
       c.innerHTML=h; pL.appendChild(c);
       const host=c.querySelector('.an');
-      (ls.anims||[]).forEach(a=>{ try{ SH.anims[a](host); }catch(err){ host.appendChild($('p','note','Animation "'+a+'" failed: '+err.message)); console.error(a,err); } });
+      (ls.anims||[]).forEach(a=>{ try{ SH._cur=a; SH.anims[a](host); }catch(err){ host.appendChild($('p','note','Animation "'+a+'" failed: '+err.message)); console.error(a,err); } });
     });
-    pL.appendChild($('p','note','Finished reading? Open the <b>Quiz</b> tab at the top.'));
-    quiz(pQ,Q);
+    pL.appendChild($('p','note','Finished reading? Open the <b>Quiz</b> tab, then the <b>Written Q&A</b> tab.'));
+    quiz(pQ,Q); if(Wr.length) written(pW,Wr,L);
+  }
+
+  /* Written (non-MCQ) questions: model answer + intuition + step player + video clip */
+  function written(host,Wr,L){
+    const key=SH.key(sub)+'-w'; let st=store.get(key)||{};
+    const lessonOf=v=>{ const l=L.find(x=>(x.anims||[]).includes(v)); return l?l.id:null; };
+    host.appendChild($('div','card','<b>How to use this tab.</b> These are the kind of questions where you must write the answer yourself. Read the question, <b>write your answer on paper</b>, then press “Show model answer”. Compare, read the “Why” box until the idea feels obvious, and watch the short clip. Mark each one honestly.'));
+    const bar=$('div','qbar'); host.appendChild(bar);
+    const topics=[...new Set(Wr.map(w=>w.t))]; let ft='all';
+    const sel=$('select'); sel.innerHTML='<option value="all">All topics</option>'+topics.map(t=>'<option>'+t+'</option>').join(''); sel.onchange=()=>{ft=sel.value;list();}; bar.appendChild(sel);
+    const sc=$('span','score'); bar.appendChild(sc); const box=$('div'); host.appendChild(box);
+    const score=()=>{ let g=0,r=0; for(const k in st){ if(st[k]===1) g++; else if(st[k]===2) r++; } sc.textContent='Got it: '+g+' · Revise again: '+r+' · of '+Wr.length; };
+    const plain=h=>{ const d=document.createElement('div'); d.innerHTML=h; return d.textContent; };
+    function list(){ box.innerHTML=''; let lastP=null;
+      Wr.forEach((w,i)=>{ if(ft!=='all'&&w.t!==ft) return;
+        const c=$('div','card q wq'); c.appendChild($('div','meta','<span class="tag w">Written</span><span class="topic">W'+(i+1)+' · '+w.t+'</span><span class="mk"></span>'));
+        if(w.p&&SH.passages&&SH.passages[w.p]){ const d=$('details','pass','<summary style="cursor:pointer;font-weight:600">'+(lastP===w.p?'Show the passage again':'Read the passage first')+'</summary><div style="margin-top:8px">'+SH.passages[w.p]+'</div>'); d.open=lastP!==w.p; lastP=w.p; c.appendChild(d); } else lastP=null;
+        c.appendChild($('p','stem',w.q));
+        const btn=$('button','btn pri','Show model answer'); c.appendChild(btn); const ans=$('div','wa'); ans.hidden=true; c.appendChild(ans);
+        const mk=c.querySelector('.mk'); const setMk=()=>{ mk.textContent=st[i]===1?'✓ got it':st[i]===2?'↻ revise again':''; mk.className='mk '+(st[i]===1?'g':st[i]===2?'r':''); }; setMk();
+        btn.onclick=()=>{ if(!ans.hidden){ ans.hidden=true; btn.textContent='Show model answer'; return; } btn.textContent='Hide answer'; ans.hidden=false; if(ans.dataset.done) return; ans.dataset.done=1;
+          ans.appendChild($('div','ma','<h4>Model answer</h4>'+w.a));
+          if(w.s&&w.s.length){ const sb=$('div','steps','<h4>Step by step <button class="btn">▶ Play</button> <button class="btn">Show all</button></h4><ol>'+w.s.map(x=>'<li>'+x+'</li>').join('')+'</ol><div class="pbar"><i></i></div>'); ans.appendChild(sb);
+            const li=[...sb.querySelectorAll('li')], bs=sb.querySelectorAll('button'), pb=sb.querySelector('.pbar i'); let tm=0;
+            const upto=n=>{ li.forEach((e,k)=>{ e.className=k<n?(k===n-1?'on now':'on'):''; }); pb.style.width=(100*n/li.length)+'%'; };
+            const play=()=>{ clearInterval(tm); let n=0; upto(0); const tick=()=>{ n++; upto(n); if(n>=li.length){ clearInterval(tm); li.forEach(e=>e.classList.remove('now')); } }; tick(); tm=setInterval(tick,2600); };
+            bs[0].onclick=play; bs[1].onclick=()=>{ clearInterval(tm); upto(li.length); li.forEach(e=>e.classList.remove('now')); }; play(); }
+          ans.appendChild($('div','why2','<h4>💡 Why this is the answer</h4>'+w.w));
+          if(w.v){ const lid=lessonOf(w.v); const vb=$('div','vid','<h4>🎬 Watch it (short clip, no sound; on a phone, tap full screen)</h4><video controls loop muted playsinline preload="metadata" src="vid/'+w.v+'.mp4"></video>'+(lid?'<p class="note">Want to move the sliders yourself? <a href="#'+lid+'">Open the interactive version in the lesson</a>.</p>':'')); ans.appendChild(vb);
+            const a=vb.querySelector('a'); if(a) a.onclick=e=>{ e.preventDefault(); SH.goLesson(lid); }; const v=vb.querySelector('video'); v.play&&v.play().catch(()=>{}); }
+          const row=$('div','wrow'); const g=$('button','btn','✓ I got it'), r=$('button','btn','↻ Revise again'); row.append(g,r);
+          if('speechSynthesis' in window){ const sp=$('button','btn','🔊 Read it to me'); sp.onclick=()=>{ speechSynthesis.cancel(); const u=new SpeechSynthesisUtterance(plain(w.a)+' . Why? '+plain(w.w)); u.lang='en-GB'; u.rate=.95; speechSynthesis.speak(u); }; const sx=$('button','btn','Stop'); sx.onclick=()=>speechSynthesis.cancel(); row.append(sp,sx); }
+          g.onclick=()=>{st[i]=1;store.set(key,st);setMk();score();}; r.onclick=()=>{st[i]=2;store.set(key,st);setMk();score();}; ans.appendChild(row); };
+        box.appendChild(c); });
+      score(); }
+    list();
   }
 
   function rng(seed){ return ()=>{ seed=(seed*1664525+1013904223)>>>0; return seed/4294967296; }; }
