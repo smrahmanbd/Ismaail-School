@@ -1,5 +1,5 @@
 (function(){
-const B1='M7 L1 Cell discovery & theory',B2='M7 L2 Plasma membrane',B3='M7 Cellular transport',B4='M8 L1 Obtaining energy',B5='M8 L2 Photosynthesis',B6='M8 L3 Cellular respiration';
+const B1='M7 L1 Cell discovery & theory',B2='M7 L2 Plasma membrane',B3='M7 L3 Cellular transport',B4='M8 L1 Obtaining energy',B5='M8 L2 Photosynthesis',B6='M8 L3 Cellular respiration';
 SH.questions.biology=[
 /* ---------- EASY (30) ---------- */
 ['e',B1,'Who first used the word “cell” after looking at cork under a microscope?',['Robert Hooke','Anton van Leeuwenhoek','Rudolf Virchow','Theodor Schwann'],'In 1665 Hooke saw small empty boxes in cork and called them cells.'],

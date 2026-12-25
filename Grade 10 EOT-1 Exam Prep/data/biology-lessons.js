@@ -23,7 +23,7 @@ SH.lessons.biology=[
  mis:['Drawing the tails on the outside. Heads out, tails in.','Saying the membrane lets everything through, or nothing. It is <b>selectively</b> permeable.','Confusing the plasma membrane (all cells) with the cell wall (plants, fungi, most bacteria; rigid; outside the membrane).'],
  hook:'<b>Heads love water, tails hate it.</b> Hydro<b>phil</b>ic = water-<b>lov</b>ing; hydro<b>phob</b>ic = water-fearing (a phobia).'},
 
-{id:'b74',t:'Module 7 · Cellular Transport',pg:'Inspire Biology, Module 7 Cellular Structure and Function',anims:['b_diff','b_osm','b_active'],
+{id:'b74',t:'Module 7 · Lesson 3: Cellular Transport',pg:'Inspire Biology, Module 7 Cellular Structure and Function',anims:['b_diff','b_osm','b_active'],
  big:'Substances cross the plasma membrane in two ways: passively, moving from high to low concentration with no energy cost, or actively, pushed from low to high using the cell’s energy.',
  why:'<p>Open a bottle of perfume in one corner of a room and soon the whole room smells of it. Nobody pushed the perfume: its particles bounce about at random and spread from where there are many to where there are few. That is diffusion, and it costs nothing. Now think of pumping water uphill into a tank on the roof: that goes against the natural direction, so it needs a pump and energy. Cells do both. Rolling downhill is <b>passive transport</b>; pumping uphill is <b>active transport</b>.</p>',
  keys:['<b>Diffusion:</b> the net movement of particles from an area of <b>high</b> concentration to an area of <b>low</b> concentration, caused by their random motion. No energy needed.',
