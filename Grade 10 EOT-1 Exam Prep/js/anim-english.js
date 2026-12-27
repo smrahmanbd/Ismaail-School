@@ -92,6 +92,26 @@
     show();
   };
 
+  A.e_essay=function(host){
+    const S=SH.stage(host,'Model essays: choose a level, then light up each feature',{dom:true}); const E=SH.essays||[];
+    const K=[['all','Show everything',''],['th','Thesis','The <b>thesis statement</b> is the last sentence of the introduction. It names both subjects and the points of comparison, in order. In the hard essay it also makes a claim.'],
+      ['ts','Topic sentences','A <b>topic sentence</b> opens a body paragraph and says what that paragraph is about.'],
+      ['tr','Transition sentences','A <b>transition sentence</b> is a topic sentence that also links back. It moves the reader from the last paragraph to the new one: “That was X; now Y.” The best ones look back <i>and</i> forward.'],
+      ['con','Contrast words','<b>Contrast signals</b> announce a difference: however, on the other hand, in contrast, by contrast, whereas, while, unlike, yet, nevertheless, but.'],
+      ['cmp','Comparison words','<b>Comparison signals</b> announce a similarity: both, similarly, in the same way, just as, no less.'],
+      ['cl','Conclusion','The <b>concluding sentence</b> restates the main idea in new words. The sentences after it answer “So what?”.']];
+    const s=S.select('Essay',E.map(e=>e.lvl+': '+e.title)); let k='all'; const bts=K.map(x=>S.button(x[1],()=>{k=x[0];show();},x[0]==='all')); s.on=()=>show();
+    const bx=S.body.parentNode, ct=bx.querySelector('.ctl'), cp=bx.querySelector('.cap'); bx.insertBefore(ct,S.body); bx.insertBefore(cp,S.body); ct.style.borderTop='0'; cp.style.borderBottom='1px solid var(--line)';   // controls above the long essay
+    function show(){ const e=E[s.v]; if(!e){ S.body.textContent='Essays not loaded.'; return; }
+      bts.forEach((b,i)=>b.className=K[i][0]===k?'pri':'');
+      S.body.className='dom es show-'+k;
+      S.body.innerHTML='<p class="note" style="margin:0 0 4px"><b>Task:</b> '+e.prompt+' · <b>'+e.lvl+'</b> · about '+e.words+' words · '+e.structure+'</p><h3 style="margin:8px 0 10px;font-size:1.15rem;text-transform:none;letter-spacing:0;color:var(--ink)">'+e.title+'</h3>'+
+        e.paras.map(p=>'<div class="ep"><div class="eh">'+p.h+'</div><p>'+p.t+'</p><div class="en">▸ '+p.n+'</div></div>').join('')+
+        '<h3 style="margin:14px 0 4px">Why this essay works</h3><ul style="margin:0;padding-left:20px">'+e.why.map(w=>'<li>'+w+'</li>').join('')+'</ul>';
+      S.cap(k==='all'?'<span class="lg th">thesis</span> <span class="lg ts">topic sentence</span> <span class="lg tr">transition sentence</span> <span class="lg con">contrast word</span> <span class="lg cmp">comparison word</span> <span class="lg cl">conclusion</span> &nbsp; Press a button to see one feature at a time.':K.find(x=>x[0]===k)[2]); }
+    show();
+  };
+
   A.e_arc=function(host){
     const S=SH.stage(host,'The story mountain: plan a narrative in five steps',{h:300});
     const ST=[['1 Exposition','Who? Where? When? Start close to the action.','“The announcement crackled overhead, too fast for Sami to follow.”'],['2 Rising action','A problem appears and gets worse. Build tension.','“Three minutes left. Was this even the right platform?”'],

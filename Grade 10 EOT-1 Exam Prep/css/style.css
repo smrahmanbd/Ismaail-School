@@ -130,3 +130,20 @@ footer{color:var(--mut);font-size:.85rem;margin-top:30px;text-align:center}
 .vid{background:color-mix(in srgb,var(--ink) 4%,transparent)}.vid video{display:block;width:100%;max-width:640px;border-radius:8px;border:1px solid var(--line);background:#fff}
 .wrow{display:flex;flex-wrap:wrap;gap:8px;padding:0 !important}
 .ma p,.why2 p{margin:0 0 6px}.ma p:last-child,.why2 p:last-child{margin:0}
+
+/* model essays */
+.es .ep{margin:0 0 12px}.es .ep p{margin:2px 0 4px;font-size:1.03rem;line-height:1.8}
+.es .eh{font-size:.74rem;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--mut)}
+.es .en{font-size:.9rem;color:var(--mut);border-left:3px solid var(--line);padding-left:10px}
+.es [data-k]{border-radius:4px;padding:1px 2px;transition:background .4s,box-shadow .4s}
+.es{--h-th:var(--c5);--h-ts:var(--c1);--h-tr:var(--c2);--h-con:var(--c4);--h-cmp:var(--c3);--h-cl:var(--mut)}
+.es.show-all .mk-th,.es.show-th .mk-th{background:color-mix(in srgb,var(--h-th) 24%,transparent)}
+.es.show-all .mk-ts,.es.show-ts .mk-ts{background:color-mix(in srgb,var(--h-ts) 20%,transparent)}
+.es.show-all .mk-tr,.es.show-tr .mk-tr{background:color-mix(in srgb,var(--h-tr) 20%,transparent)}
+.es.show-all .mk-cl,.es.show-cl .mk-cl{background:color-mix(in srgb,var(--h-cl) 22%,transparent)}
+.es.show-all .mk-con,.es.show-con .mk-con{box-shadow:inset 0 -3px 0 var(--h-con);font-weight:700}
+.es.show-all .mk-cmp,.es.show-cmp .mk-cmp{box-shadow:inset 0 -3px 0 var(--h-cmp);font-weight:700}
+.lg{display:inline-block;border-radius:4px;padding:0 6px;margin:1px 2px;font-size:.85rem}
+.lg.th{background:color-mix(in srgb,var(--c5) 24%,transparent)}.lg.ts{background:color-mix(in srgb,var(--c1) 20%,transparent)}.lg.tr{background:color-mix(in srgb,var(--c2) 20%,transparent)}
+.lg.cl{background:color-mix(in srgb,var(--mut) 22%,transparent)}.lg.con{box-shadow:inset 0 -3px 0 var(--c4);font-weight:700}.lg.cmp{box-shadow:inset 0 -3px 0 var(--c3);font-weight:700}
+@media (max-width:620px){.lesson table.t{display:block;overflow-x:auto}}
