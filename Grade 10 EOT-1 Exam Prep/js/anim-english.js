@@ -93,7 +93,7 @@
   };
 
   A.e_essay=function(host){
-    const S=SH.stage(host,'Model essays: choose a level, then light up each feature',{dom:true}); const E=SH.essays||[];
+    const S=SH.stage(host,'Model essays: choose an essay, then light up each feature',{dom:true}); const E=SH.essays||[];
     const K=[['all','Show everything',''],['th','Thesis','The <b>thesis statement</b> is the last sentence of the introduction. It names both subjects and the points of comparison, in order. In the hard essay it also makes a claim.'],
       ['ts','Topic sentences','A <b>topic sentence</b> opens a body paragraph and says what that paragraph is about.'],
       ['tr','Transition sentences','A <b>transition sentence</b> is a topic sentence that also links back. It moves the reader from the last paragraph to the new one: “That was X; now Y.” The best ones look back <i>and</i> forward.'],
