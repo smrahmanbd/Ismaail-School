@@ -196,6 +196,7 @@
   }
   const merge=(a,b)=>{ Object.keys(b||{}).forEach(x=>{ a[x]=Math.max(a[x]||0,b[x]); }); return a; };
   const marks=(steps,n)=>{ const m={tick:{},arc:{},right:[]}; for(let i=0;i<n;i++){ merge(m.tick,steps[i].tick); merge(m.arc,steps[i].arc); (steps[i].right||[]).forEach(r=>{ if(m.right.indexOf(r)<0) m.right.push(r); }); } return m; };
+  SH.geo=geo; SH.geoMarks=marks;   // also used to build the printable study guide
   const topCtl=S=>{ const bx=S.body.parentNode, ct=bx.querySelector('.ctl'), cp=bx.querySelector('.cap'); bx.insertBefore(ct,S.body); bx.insertBefore(cp,S.body); ct.style.borderTop='0'; cp.style.borderBottom='1px solid var(--line)'; };
 
   A.m_proof=function(host){

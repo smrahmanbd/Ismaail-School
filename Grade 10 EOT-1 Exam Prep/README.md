@@ -41,6 +41,7 @@ js/core.js            animation stage and drawing helpers
 js/app.js             lesson renderer and quiz engine
 js/anim-*.js          animations for each subject
 data/*-lessons.js     lesson text
+math-study-guide.*    printable Maths study guide, HTML and PDF (26 pages), built by a script from the lesson, proof, theorem and practice data
 data/math-proofs.js   Maths: 12 two-column proofs and 26 theorems, postulates and properties (shown by the m_proof and m_thm animations)
 data/*-w.js           written questions: {t: topic, q: question, a: model answer, w: why, s: steps, v: video/animation id, p: passage}
 vid/*.mp4             short clips, one per animation (made with tools outside this repo)
