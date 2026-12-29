@@ -169,4 +169,96 @@
       S.cap('Fold along the dashed line and the two halves match, so the <b>base angles are equal</b>.<br>Base angle = (180° − '+ap.v+'°) ÷ 2 = <b style="color:'+P.a+'">'+f(base)+'°</b> each.'+
         (ap.v===60?'<br><b>Vertex angle 60° → all three angles are 60° → the triangle is equilateral</b> (equilateral ↔ equiangular).':'<br>Works both ways: equal sides → equal opposite angles (Base Angles Theorem), and equal angles → equal opposite sides (its converse).')); });
   };
+  /* ---------- geometry figure in SVG: used by the proof stepper and the theorem cards ---------- */
+  function geo(F,o){
+    o=o||{}; const P=F.pts, k=o.k==null?99:o.k, col=o.col||'var(--c1)', out=[];
+    const on=n=>!((P[n][4]||0)>k), f=v=>(+v).toFixed(1);
+    const ang=id=>{ const V=P[id[1]],A=P[id[0]],B=P[id[2]], a1=Math.atan2(A[1]-V[1],A[0]-V[0]); let d=Math.atan2(B[1]-V[1],B[0]-V[0])-a1; while(d>Math.PI)d-=2*Math.PI; while(d<=-Math.PI)d+=2*Math.PI; return {V,a1,d}; };
+    const arc=(id,r,w)=>{ const g=ang(id), x1=g.V[0]+r*Math.cos(g.a1), y1=g.V[1]+r*Math.sin(g.a1), x2=g.V[0]+r*Math.cos(g.a1+g.d), y2=g.V[1]+r*Math.sin(g.a1+g.d);
+      return (w?'M'+g.V[0]+' '+g.V[1]+'L':'M')+f(x1)+' '+f(y1)+'A'+r+' '+r+' 0 0 '+(g.d>0?1:0)+' '+f(x2)+' '+f(y2)+(w?'Z':''); };
+    const ln=(id,cls,st)=>'<line class="'+cls+'" x1="'+P[id[0]][0]+'" y1="'+P[id[0]][1]+'" x2="'+P[id[1]][0]+'" y2="'+P[id[1]][1]+'"'+(st||'')+'/>';
+    (o.tri||[]).forEach(t=>out.push('<polygon class="gt pulse" style="fill:'+col+'" points="'+[...t].map(c=>P[c][0]+','+P[c][1]).join(' ')+'"/>'));
+    (o.ha||[]).forEach(id=>out.push('<path class="gw pulse" style="fill:'+col+'" d="'+arc(id,27,true)+'"/>'));
+    F.segs.forEach(sg=>{ const q=sg.split(':'); if((+q[2]||0)>k) return; out.push(ln(q[0],'gs'+(q[1]==='d'?' gd':''))); });
+    (o.hs||[]).forEach(id=>out.push(ln(id,'gh pulse',' style="stroke:'+col+'"')));
+    Object.keys(o.tick||{}).forEach(id=>{ const a=P[id[0]],b=P[id[1]], n=o.tick[id], L=Math.hypot(b[0]-a[0],b[1]-a[1]), ux=(b[0]-a[0])/L, uy=(b[1]-a[1])/L, mx=(a[0]+b[0])/2, my=(a[1]+b[1])/2;
+      for(let i=0;i<n;i++){ const t=(i-(n-1)/2)*5, x=mx+ux*t, y=my+uy*t; out.push('<line class="gk" x1="'+f(x-uy*6)+'" y1="'+f(y+ux*6)+'" x2="'+f(x+uy*6)+'" y2="'+f(y-ux*6)+'"/>'); } });
+    Object.keys(o.arc||{}).forEach(id=>{ for(let i=0;i<o.arc[id];i++) out.push('<path class="gk" d="'+arc(id,15+4*i)+'"/>'); });
+    (o.right||[]).forEach(id=>{ const V=P[id[1]], u=c=>{ const q=P[c], L=Math.hypot(q[0]-V[0],q[1]-V[1]); return [(q[0]-V[0])/L*11,(q[1]-V[1])/L*11]; }, a=u(id[0]), b=u(id[2]);
+      out.push('<path class="gk" d="M'+f(V[0]+a[0])+' '+f(V[1]+a[1])+'L'+f(V[0]+a[0]+b[0])+' '+f(V[1]+a[1]+b[1])+'L'+f(V[0]+b[0])+' '+f(V[1]+b[1])+'"/>'); });
+    (F.angs||[]).forEach(a=>{ if((a[2]||0)>k) return; const g=ang(a[0]), m=g.a1+g.d/2, big=(o.arc||{})[a[0]]; if(!big) out.push('<path class="ga" d="'+arc(a[0],15)+'"/>');
+      if(a[1]) out.push('<text class="gn" x="'+f(g.V[0]+35*Math.cos(m))+'" y="'+f(g.V[1]+35*Math.sin(m)+4)+'">'+a[1]+'</text>'); });
+    Object.keys(P).forEach(n=>{ if(!on(n)) return; const q=P[n], lab=q[5]||(/[A-Z]/.test(n)?n:''); if(/[A-Z]/.test(n)&&lab!==' ') out.push('<circle class="gp" cx="'+q[0]+'" cy="'+q[1]+'" r="3"/>');
+      if(lab&&lab!==' ') out.push('<text class="gl" x="'+(q[0]+(q[2]||0))+'" y="'+(q[1]+(q[3]||0)+4)+'">'+lab+'</text>'); });
+    (F.txt||[]).forEach(t=>{ if(typeof t[3]==='number'&&t[3]>k) return; const hot=typeof t[3]==='string'&&t[3]===o.ph; if(typeof t[3]==='string'&&!hot) return;
+      out.push('<text class="gx'+(hot?' hot':'')+'" x="'+t[0]+'" y="'+t[1]+'"'+(hot?' style="fill:'+col+'"':'')+'>'+t[2]+'</text>'); });
+    return '<svg class="geo" viewBox="0 0 340 228" role="img" aria-label="'+(o.label||'diagram')+'">'+out.join('')+'</svg>';
+  }
+  const merge=(a,b)=>{ Object.keys(b||{}).forEach(x=>{ a[x]=Math.max(a[x]||0,b[x]); }); return a; };
+  const marks=(steps,n)=>{ const m={tick:{},arc:{},right:[]}; for(let i=0;i<n;i++){ merge(m.tick,steps[i].tick); merge(m.arc,steps[i].arc); (steps[i].right||[]).forEach(r=>{ if(m.right.indexOf(r)<0) m.right.push(r); }); } return m; };
+  const topCtl=S=>{ const bx=S.body.parentNode, ct=bx.querySelector('.ctl'), cp=bx.querySelector('.cap'); bx.insertBefore(ct,S.body); bx.insertBefore(cp,S.body); ct.style.borderTop='0'; cp.style.borderBottom='1px solid var(--line)'; };
+
+  A.m_proof=function(host){
+    const S=SH.stage(host,'Two-column proofs: build each proof one row at a time',{dom:true}); const PR=SH.proofs||[];
+    const sel=S.select('Proof',PR.map((p,i)=>(i+1)+'. '+p.sec+' · '+p.t)); let k=0, test=false, seen={}, cur=-1, timer=0, all=false;
+    const stop=()=>{ if(timer){ clearInterval(timer); timer=0; } };
+    const next=()=>{ const n=PR[sel.v].steps.length; if(k<n){ k++; show(); return true; } return false; };
+    S.button('◀ Back',()=>{ stop(); if(test) return; k=Math.max(0,k-1); show(); });
+    S.button('Next row ▶',()=>{ stop(); if(test){ test=false; k=0; } next()||show(); },true);
+    const bP=S.button('▶ Play',()=>{ if(timer){ stop(); show(); return; } test=false; all=false; if(k>=PR[sel.v].steps.length) k=0; timer=setInterval(()=>{ if(!S.body.isConnected||!next()){ stop(); show(); } },3400); next(); });
+    const bT=S.button('Test me: hide the reasons',()=>{ stop(); all=false; test=!test; seen={}; cur=-1; k=0; show(); });
+    const bA=S.button('Show all 12 as a list',()=>{ stop(); all=!all; show(); });
+    sel.on=()=>{ stop(); all=false; k=0; seen={}; cur=-1; show(); }; topCtl(S);
+    S.body.addEventListener('click',e=>{ const b=e.target.closest('[data-i]'); if(!b||!test) return; cur=+b.getAttribute('data-i'); seen[cur]=1; show(); });
+    const gp=p=>'<div class="gv"><b>Given</b> '+p.given+'<br><b>Prove</b> '+p.prove+'</div>';
+    function table(p,n,c){ return '<table class="t pt"><tr><th>#</th><th>Statements</th><th>Reasons</th></tr>'+p.steps.map((st,i)=>{
+        const shown=test||i<n, rs=!test||seen[i]?st.r:'<button class="rv">Show reason</button>';
+        return '<tr class="'+(i===c?'cur':shown?'':'todo')+'" data-i="'+i+'"><td>'+(i+1)+'</td><td>'+(shown?st.s:'…')+'</td><td>'+(shown?rs:'…')+'</td></tr>'; }).join('')+'</table>'; }
+    function show(){ if(!PR.length){ S.body.textContent='Proofs not loaded.'; return; }
+      bP.textContent=timer?'❚❚ Pause':'▶ Play'; bT.className=test?'pri':''; bT.textContent=test?'Leave test mode':'Test me: hide the reasons'; bA.className=all?'pri':''; bA.textContent=all?'Back to one proof':'Show all 12 as a list';
+      if(all){ const n0=k, t0=test; test=false;
+        S.body.className='dom pfall'; S.body.innerHTML=PR.map((p,i)=>{ const m=marks(p.steps,p.steps.length); return '<div class="pfone"><h3>'+(i+1)+'. '+p.t+' <span>'+p.sec+' · '+p.lvl+'</span></h3><div class="pf"><div class="pfL">'+gp(p)+geo(p.fig,{k:99,tick:m.tick,arc:m.arc,right:m.right,label:p.t})+'</div><div class="pfR">'+table(p,99,-1)+'<p class="hk"><b>Remember:</b> '+p.hook+'</p></div></div></div>'; }).join('');
+        test=t0; k=n0; S.cap('All twelve proofs with every row filled in. Cover the Reasons column with your hand and say each reason before you look.'); return; }
+      const p=PR[sel.v], n=p.steps.length, c=test?cur:k-1, st=c>=0?p.steps[c]:null, m=marks(p.steps,test?n:k);
+      S.body.className='dom';
+      S.body.innerHTML='<div class="pf"><div class="pfL">'+gp(p)+geo(p.fig,{k:test?99:k,tick:m.tick,arc:m.arc,right:m.right,hs:st&&st.hs,ha:st&&st.ha,tri:st&&st.tri,label:p.t})+'<p class="pl"><b>The plan:</b> '+p.plan+'</p></div>'+
+        '<div class="pfR">'+table(p,k,c)+'<div class="pw">'+(test?(st?'<b>Row '+(c+1)+':</b> '+st.w:'<b>Test yourself.</b> Read a statement, say the reason out loud, then press “Show reason” to check.')
+          :st?'<b>Row '+(c+1)+' in plain words:</b> '+st.w+(k===n?'<p class="hk"><b>Proof complete. Remember:</b> '+p.hook+'</p>':'')
+          :'<b>Start here.</b> Read the Given and the Prove, look at the diagram, and read the plan. Then press <b>Next row</b>.')+'</div></div></div>';
+      S.cap(test?'Test mode: '+Object.keys(seen).length+' of '+n+' reasons revealed. Click a row to light it up on the diagram.':k?'Row '+k+' of '+n+' · <span style="color:var(--c1);font-weight:700">blue</span> on the diagram = what this row talks about · tick marks and arcs stay once they are proved':p.lvl+' · section '+p.sec+' · '+n+' rows');
+    }
+    show();
+  };
+
+  A.m_thm=function(host){
+    const S=SH.stage(host,'Theorems, postulates and properties: IF this… THEN that',{dom:true}); const T=SH.thms||[];
+    const sel=S.select('Rule',T.map(t=>t.g+' · '+t.n)); let ph='if', test=false, rev=false, all=false;
+    const still=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const go=d=>{ sel.v=(sel.v+d+T.length)%T.length; const e=S.body.parentNode.querySelector('.ctl select'); if(e) e.value=sel.v; rev=false; ph='if'; all=false; show(); };
+    S.button('◀ Back',()=>go(-1)); S.button('Next rule ▶',()=>go(1),true);
+    const bT=S.button('Test me: hide the rule',()=>{ test=!test; rev=false; all=false; show(); });
+    const bA=S.button('Show all 26 as a list',()=>{ all=!all; show(); });
+    sel.on=()=>{ rev=false; ph='if'; all=false; show(); }; topCtl(S);
+    S.body.addEventListener('click',e=>{ if(e.target.closest('.rv')){ rev=true; show(); } });
+    function figure(t){ if(!t.fig) return '<div class="eqb">'+t.eq+'</div>'; const a=t.ifH||{}, b=t.thenH||{}, both=still;
+      const tick=merge(merge({},a.tick),(ph==='then'||both)?b.tick:{}), arc=merge(merge({},a.arc),(ph==='then'||both)?b.arc:{}), right=(a.right||[]).concat((ph==='then'||both)?(b.right||[]):[]), h=ph==='then'?b:a;
+      return geo(t.fig,{tick,arc,right,hs:h.hs,ha:h.ha,tri:h.tri,col:ph==='then'?'var(--c3)':'var(--c1)',ph:both?'then':ph,label:t.n}); }
+    function paint(){ const t=T[sel.v], f=S.body.querySelector('.thfig'); if(!f||!t.fig||all) return; f.innerHTML=figure(t);
+      const i=S.body.querySelector('.ifb'), h=S.body.querySelector('.thb'); if(i) i.classList.toggle('on',ph==='if'); if(h) h.classList.toggle('on',ph==='then'); }
+    function show(){ if(!T.length){ S.body.textContent='Rules not loaded.'; return; }
+      bT.className=test?'pri':''; bT.textContent=test?'Leave test mode':'Test me: hide the rule'; bA.className=all?'pri':''; bA.textContent=all?'Back to one rule':'Show all 26 as a list';
+      if(all){ S.body.className='dom'; let g=''; S.body.innerHTML='<table class="t thall"><tr><th>#</th><th>Name</th><th>The rule</th><th>Remember</th></tr>'+T.map((t,i)=>{ const hd=t.g!==g?'<tr class="grp"><td colspan="4">'+(g=t.g)+'</td></tr>':'';
+          return hd+'<tr><td>'+(i+1)+'</td><td><b>'+t.n+'</b><br><span class="kd">'+t.kind+'</span></td><td>'+(t.if?'<b class="ci">If</b> '+t.if+', <b class="ct">then</b> '+t.then+'.':t.plain)+'</td><td>'+t.hook+'</td></tr>'; }).join('')+'</table>';
+        S.cap('All 26 rules in one table. Cover the middle column and say each rule from its name.'); return; }
+      const t=T[sel.v], hide=test&&!rev;
+      S.body.className='dom';
+      S.body.innerHTML='<div class="thm"><div class="thL"><div class="thfig">'+(hide&&!t.fig?'<div class="eqb"><p style="text-align:center;color:var(--mut)">Table hidden. Say it first.</p></div>':figure(t))+'</div></div><div class="thR"><span class="kd">'+t.kind+' · '+t.g+' · '+(sel.v+1)+' of '+T.length+'</span><h3>'+t.n+'</h3>'+
+        (hide?'<div class="pw"><b>Test yourself.</b> Look at the picture and the name. Say the rule out loud, starting with “If…”.<br><button class="rv pri" style="margin-top:8px">Reveal the rule</button></div>'
+          :(t.if?'<div class="ifb'+(ph==='if'?' on':'')+'"><b>IF</b> '+t.if+'</div><div class="thb'+(ph==='then'?' on':'')+'"><b>THEN</b> '+t.then+'</div>':'<div class="ifb on">'+t.say+'</div>')+
+           '<p><b>In plain words:</b> '+t.plain+'</p><p class="hk"><b>Remember:</b> '+t.hook+'</p><p><b>Quick example:</b> '+t.ex+'</p><p class="us"><b>Use it when</b> '+t.use+'</p>')+'</div></div>';
+      S.cap(t.fig?'The picture switches between the <b style="color:var(--c1)">IF</b> part (blue: what you are given) and the <b style="color:var(--c3)">THEN</b> part (green: what you may conclude).':'A table to memorise. Read one row, cover it, and say it back.');
+    }
+    if(!still){ const tm=setInterval(()=>{ if(!S.body.isConnected){ clearInterval(tm); return; } if(all||document.hidden||!T[sel.v]||!T[sel.v].fig) return; ph=ph==='if'?'then':'if'; paint(); },2300); }
+    show();
+  };
 })();

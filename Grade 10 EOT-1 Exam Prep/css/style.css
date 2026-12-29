@@ -147,3 +147,36 @@ footer{color:var(--mut);font-size:.85rem;margin-top:30px;text-align:center}
 .lg.th{background:color-mix(in srgb,var(--c5) 24%,transparent)}.lg.ts{background:color-mix(in srgb,var(--c1) 20%,transparent)}.lg.tr{background:color-mix(in srgb,var(--c2) 20%,transparent)}
 .lg.cl{background:color-mix(in srgb,var(--mut) 22%,transparent)}.lg.con{box-shadow:inset 0 -3px 0 var(--c4);font-weight:700}.lg.cmp{box-shadow:inset 0 -3px 0 var(--c3);font-weight:700}
 @media (max-width:620px){.lesson table.t{display:block;overflow-x:auto}}
+
+/* ---- maths: proof stepper and theorem cards ---- */
+.ov{text-decoration:overline}
+.geo{width:100%;max-width:440px;display:block;margin:6px auto;height:auto}
+.geo .gs{stroke:var(--ink);stroke-width:2;fill:none}.geo .gd{stroke-dasharray:6 5;stroke:var(--mut)}
+.geo .gh{stroke-width:6;stroke-linecap:round;opacity:.75}.geo .gw{opacity:.4}.geo .gt{opacity:.16}
+.geo .gk{stroke:var(--ink);stroke-width:2;fill:none}.geo .ga{stroke:var(--mut);stroke-width:1.2;fill:none}
+.geo .gp{fill:var(--ink)}.geo text{font:600 14px system-ui,sans-serif;fill:var(--ink);text-anchor:middle}
+.geo .gn{font-size:12px;fill:var(--mut)}.geo .gx{font-size:13px;fill:var(--mut)}.geo .gx.hot{font-weight:700;font-size:14px}
+@keyframes gpulse{0%,100%{opacity:.8}50%{opacity:.3}} .geo .pulse{animation:gpulse 1.3s ease-in-out infinite}
+.geo .gt.pulse{animation-name:gpulse2}@keyframes gpulse2{0%,100%{opacity:.26}50%{opacity:.1}}
+@media (prefers-reduced-motion:reduce){.geo .pulse{animation:none}}
+.pf,.thm{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:14px;align-items:start}
+.gv{border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:8px;padding:6px 10px;font-size:.95rem;line-height:1.6}
+.pl{font-size:.9rem;color:var(--mut);margin:4px 0 0}
+table.pt{margin-top:0}table.pt td:first-child,table.pt th:first-child{width:2em;text-align:center;color:var(--mut)}
+table.pt tr.cur td{background:color-mix(in srgb,var(--c1) 14%,transparent);font-weight:600;animation:rowin .45s ease}
+table.pt tr.todo td{color:var(--mut)}table.pt tr[data-i]{cursor:default}
+@keyframes rowin{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+.pw{border-radius:8px;background:color-mix(in srgb,var(--c1) 8%,transparent);padding:9px 12px;font-size:.96rem;line-height:1.55}
+.hk{margin:8px 0 0;padding:6px 10px;border-left:4px solid var(--c4);background:color-mix(in srgb,var(--c4) 12%,transparent);border-radius:0 8px 8px 0;font-size:.95rem}
+button.rv{font:inherit;font-size:.85rem;padding:2px 9px;border-radius:6px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+button.rv.pri{background:var(--acc);color:#fff;border-color:var(--acc);padding:5px 14px}
+.pfone{border-top:1px solid var(--line);padding:12px 0}.pfone:first-child{border-top:0}
+.pfone h3,.thR h3{margin:0 0 8px;font-size:1.1rem;text-transform:none;letter-spacing:0;color:var(--ink)}.pfone h3 span{font-size:.8rem;color:var(--mut);font-weight:500;margin-left:6px}
+.kd{font-size:.74rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--mut)}
+.ifb,.thb{border:1px solid var(--line);border-left:5px solid var(--c1);border-radius:8px;padding:7px 11px;margin:0 0 6px;line-height:1.5;transition:background .4s}
+.thb{border-left-color:var(--c3)}.ifb b:first-child{color:var(--c1)}.thb b:first-child{color:var(--c3)}
+.ifb.on{background:color-mix(in srgb,var(--c1) 13%,transparent)}.thb.on{background:color-mix(in srgb,var(--c3) 15%,transparent)}
+.thR p{margin:8px 0 0;font-size:.96rem;line-height:1.55}.thR .us{color:var(--mut)}
+.eqb table.t{font-size:.9rem;margin:0}.thall .grp td{background:color-mix(in srgb,var(--acc) 10%,transparent);font-weight:700}
+.thall .ci{color:var(--c1)}.thall .ct{color:var(--c3)}.thall{font-size:.9rem}
+@media (max-width:760px){.pf,.thm{grid-template-columns:minmax(0,1fr)}.stage .dom table.t{display:block;overflow-x:auto}}

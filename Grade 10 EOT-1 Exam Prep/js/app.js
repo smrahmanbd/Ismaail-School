@@ -18,7 +18,7 @@
   if(!m){ app.innerHTML='<p>Unknown subject. <a href="index.html">Back to the hub</a></p>'; return; }
   document.body.classList.add('s-'+sub); document.title=m.name+' — Grade 10 EOT-1 Study Hub';
   const load=src=>new Promise((res,rej)=>{const s=document.createElement('script');s.src=src;s.onload=res;s.onerror=()=>rej(src);document.head.appendChild(s);});
-  Promise.all([load('js/anim-'+sub+'.js'),load('data/'+sub+'-lessons.js'),load('data/'+sub+'-q.js'),load('data/'+sub+'-w.js').catch(()=>{}),load('data/'+sub+'-x.js').catch(()=>{}),(sub==='english'?load('data/english-essays.js').catch(()=>{}):0)]).then(render)
+  Promise.all([load('js/anim-'+sub+'.js'),load('data/'+sub+'-lessons.js'),load('data/'+sub+'-q.js'),load('data/'+sub+'-w.js').catch(()=>{}),load('data/'+sub+'-x.js').catch(()=>{}),(sub==='english'?load('data/english-essays.js').catch(()=>{}):0),(sub==='math'?load('data/math-proofs.js').catch(()=>{}):0)]).then(render)
     .catch(e=>{app.innerHTML='<p>Could not load '+e+'</p>';});
 
   function render(){
