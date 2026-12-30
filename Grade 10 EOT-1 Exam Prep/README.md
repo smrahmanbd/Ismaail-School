@@ -41,6 +41,8 @@ js/core.js            animation stage and drawing helpers
 js/app.js             lesson renderer and quiz engine
 js/anim-*.js          animations for each subject
 data/*-lessons.js     lesson text
+physics-study-guide.* printable Physics study guide, HTML and PDF: formula sheet, 21 formulas with 63 worked examples, concepts, practice with answers
+data/physics-formulas.js  Physics formula bank used by the formula lab (p_formula animation) and the guide; each worked example carries a check function
 math-study-guide.*    printable Maths study guide, HTML and PDF (26 pages), built by a script from the lesson, proof, theorem and practice data
 data/math-proofs.js   Maths: 12 two-column proofs and 26 theorems, postulates and properties (shown by the m_proof and m_thm animations)
 data/*-w.js           written questions: {t: topic, q: question, a: model answer, w: why, s: steps, v: video/animation id, p: passage}

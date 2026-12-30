@@ -182,4 +182,114 @@
         :'The carts bounce. Each cart’s momentum changes, but by equal and opposite amounts, so the <span style="color:'+P.c+'">green total bar</span> never changes.')+
         (ty.v!==2&&v1.v<=v2.v?'<br><i>With these speeds cart 1 never catches cart 2. Make v₁ bigger or v₂ negative.</i>':'<br>This works when the system is <b>closed</b> (no mass in or out) and <b>isolated</b> (no net external force).')); });
   };
+  /* ---------- Formula lab: live calculator + a small scene for each formula ---------- */
+  const SUPS='⁻⁰¹²³⁴⁵⁶⁷⁸⁹', supn=n=>String(n).replace(/[-0-9]/g,c=>SUPS['-0123456789'.indexOf(c)]);
+  const fm=x=>{ if(!isFinite(x)) return '–'; if(x===0) return '0'; const a=Math.abs(x); if(a>=0.01&&a<1e5) return String(+x.toPrecision(3)).replace('-','−'); const e=Math.floor(Math.log10(a)); return String(+(x/Math.pow(10,e)).toPrecision(3)).replace('-','−')+' × 10'+supn(e); };
+  SH.fm=fm;
+  const plain=h=>h.replace(/<sub>(.*?)<\/sub>/g,(m,x)=>x.length<3?x.replace(/[0-9A-Za-z]/g,c=>({'1':'₁','2':'₂','i':'ᵢ','f':'f','A':'A','B':'B','g':'g'})[c]||c):x).replace(/<[^>]+>/g,'');
+  const SC={};
+  SC.kepler=(c,q)=>{ const P=q.P,D=q.D,cx=320,cy=96,R=r=>14+74*Math.sqrt(r/10),rb=R(1),ra=R(q.v.rA),TA=q.o;
+    D.dot(c,cx,cy,9,P.d); c.strokeStyle=P.line; c.lineWidth=1.5; [rb,ra].forEach(r=>{ c.beginPath(); c.arc(cx,cy,r,0,7); c.stroke(); });
+    const ab=q.t*2*Math.PI/2.5, aa=ab/TA; D.dot(c,cx+rb*Math.cos(ab),cy-rb*Math.sin(ab),5,P.a); D.dot(c,cx+ra*Math.cos(aa),cy-ra*Math.sin(aa),7,P.b);
+    D.text(c,'B = Earth: 1 AU, 1 year',452,56,P.a,13,'left',true); D.text(c,'A: '+fm(q.v.rA)+' AU, '+fm(TA)+' years',452,80,P.b,13,'left',true);
+    D.text(c,'While A goes round once,',452,116,P.mut,12); D.text(c,'Earth goes round '+fm(TA)+' times.',452,134,P.mut,12); D.text(c,'Sun',cx,cy+22,P.mut,11,'center'); };
+  SC.force=(c,q)=>{ const P=q.P,D=q.D,d=140+300*q.u.r,y=92,x1=320-d/2,x2=320+d/2,r1=10+22*Math.sqrt(q.u.m1),r2=8+18*Math.sqrt(q.u.m2),L=18+70*q.ff+3*Math.sin(q.t*4);
+    D.line(c,x1,y+50,x2,y+50,P.mut,1.2,[5,4]); D.text(c,'r = '+fm(q.v.r)+' m',320,y+64,P.mut,12,'center');
+    D.dot(c,x1,y,r1,D.alpha(P.a,.85)); D.dot(c,x2,y,r2,D.alpha(P.b,.85)); D.arrow(c,x1+r1+2,y,x1+r1+2+L,y,P.e,3.5); D.arrow(c,x2-r2-2,y,x2-r2-2-L,y,P.e,3.5);
+    D.text(c,'m₁',x1,y-r1-10,P.a,13,'center',true); D.text(c,'m₂',x2,y-r2-10,P.b,13,'center',true); D.text(c,'same force on both',320,22,P.mut,12,'center'); };
+  SC.orbit=(c,q)=>{ const P=q.P,D=q.D,cx=250,cy=96,Ro=40+50*q.u.r,w=1.9*Math.pow(40/Ro,1.5),a=q.t*w,x=cx+Ro*Math.cos(a),y=cy-Ro*Math.sin(a);
+    c.strokeStyle=P.line; c.lineWidth=1.5; c.beginPath(); c.arc(cx,cy,Ro,0,7); c.stroke(); D.dot(c,cx,cy,28,D.alpha(P.a,.8)); D.text(c,'Earth',cx,cy,'#fff',11,'center',true);
+    const L=10+26*Math.sqrt(40/Ro); D.arrow(c,x,y,x-L*Math.sin(a),y-L*Math.cos(a),P.c,3); D.arrow(c,x,y,x-(8+14*40/Ro)*Math.cos(a),y+(8+14*40/Ro)*Math.sin(a),P.e,2); D.dot(c,x,y,5,P.ink);
+    D.line(c,cx,cy,x,y,P.mut,1,[4,4]); D.text(c,'r = '+fm(q.v.r)+' m',430,48,P.ink,13,'left',true); D.text(c,'green: velocity (sideways)',430,78,P.c,12); D.text(c,'purple: gravity (towards Earth)',430,98,P.e,12);
+    D.text(c,'Low orbit: fast, short lap.',430,128,P.mut,12); D.text(c,'High orbit: slow, long lap.',430,146,P.mut,12); };
+  SC.field=(c,q)=>{ const P=q.P,D=q.D,R=18+28*Math.sqrt(q.u.m),cx=90,cy=96,x=cx+R+26+q.u.r*420,L=8+95*Math.min(1,q.ff);
+    c.strokeStyle=P.line; c.lineWidth=1; [1,2,3,4].forEach(k=>{ c.beginPath(); c.arc(cx,cy,R+k*95,-0.5,0.5); c.stroke(); });
+    D.dot(c,cx,cy,R,D.alpha(P.a,.8)); D.text(c,'m',cx,cy,'#fff',13,'center',true); D.line(c,cx,cy+R+26,x,cy+R+26,P.mut,1.2,[5,4]); D.text(c,'r = '+fm(q.v.r)+' m (from the centre)',(cx+x)/2,cy+R+40,P.mut,12,'center');
+    D.rr(c,x-7,cy-7,14,14,3,P.ink); D.arrow(c,x-9,cy,x-9-L,cy,P.e,3.5); D.text(c,'1 kg',x,cy-18,P.ink,11,'center'); D.text(c,'pull on each kilogram = g',420,20,P.mut,12,'center'); };
+  SC.weight=(c,q)=>{ const P=q.P,D=q.D,s=26+44*Math.sqrt(q.u.m),x=250,y=150,L=14+96*q.ff;
+    D.line(c,60,y,580,y,P.ink,2); D.rr(c,x-s/2,y-s,s,s,5,D.alpha(P.a,.8)); D.text(c,fm(q.v.m)+' kg',x,y-s/2,'#fff',12,'center',true); D.arrow(c,x+s/2+18,y-s/2-L/2+10,x+s/2+18,y-s/2+L/2+10,P.e,4);
+    D.text(c,'weight',x+s/2+30,y-s/2+4,P.e,13,'left',true); D.text(c,'g here = '+fm(q.v.g)+' N/kg',430,40,P.ink,13,'left',true); D.text(c,'Earth 9.8 · Moon 1.62 · Mars 3.7',430,62,P.mut,12); D.text(c,'The mass does not change.',430,84,P.mut,12); };
+  SC.wheel=(c,q)=>{ const P=q.P,D=q.D,m=q.f.calc.mode,cx=170,cy=96,R=q.u.r!=null&&m!=='inertia'?32+52*q.u.r:(m==='inertia'?18+66*q.u.r:66),t=q.t; let a=0, wv=0;
+    if(m==='arc'){ a=q.v.th*Math.min(1,(t%4.5)/2.4); }
+    else if(m==='omega'||m==='v'){ wv=0.5+5.5*(q.u.w!=null?q.u.w:q.ff); a=wv*t; }
+    else if(m==='inertia'){ wv=3.6/(0.45+3.2*q.ff); a=wv*t; }
+    else { const tt=t%4, w0=q.v.wi!=null?0.3+5*q.u.wi:0, w1=q.v.wi!=null?0.3+5*q.u.wf:0.6+7*q.ff; a=w0*tt+0.5*(w1-w0)/4*tt*tt; wv=w0+(w1-w0)*tt/4; }
+    const px=cx+R*Math.cos(a), py=cy-R*Math.sin(a);
+    if(m!=='inertia'){ c.strokeStyle=P.ink; c.lineWidth=3; c.beginPath(); c.arc(cx,cy,R,0,7); c.stroke(); [1,2,3].forEach(k=>D.line(c,cx,cy,cx+R*Math.cos(a+k*Math.PI/2),cy-R*Math.sin(a+k*Math.PI/2),P.line,1.5)); }
+    if(m==='arc'){ D.line(c,cx,cy,cx+R,cy,P.mut,1.5,[4,4]); c.strokeStyle=P.b; c.lineWidth=6; c.beginPath(); c.arc(cx,cy,R,0,-a,true); c.stroke(); c.strokeStyle=P.c; c.lineWidth=2; c.beginPath(); c.arc(cx,cy,16,0,-Math.min(a,6.28),true); c.stroke(); D.text(c,'θ',cx+24,cy-12,P.c,13,'left',true); }
+    D.line(c,cx,cy,px,py,P.a,3); 
+    if(m==='inertia'){ const mr=6+11*Math.sqrt(q.u.m); D.line(c,cx,cy,2*cx-px,2*cy-py,P.a,3); D.dot(c,px,py,mr,P.b); D.dot(c,2*cx-px,2*cy-py,mr,P.b); c.strokeStyle=P.line; c.lineWidth=1; c.setLineDash([4,4]); c.beginPath(); c.arc(cx,cy,R,0,7); c.stroke(); c.setLineDash([]); }
+    else D.dot(c,px,py,6,P.b);
+    D.dot(c,cx,cy,4,P.ink);
+    if(m==='v'||m==='a'){ const L=12+48*q.ff; D.arrow(c,px,py,px-L*Math.sin(a),py-L*Math.cos(a),P.c,3); const hx=cx+R/2*Math.cos(a),hy=cy-R/2*Math.sin(a); D.dot(c,hx,hy,4,P.mut); D.arrow(c,hx,hy,hx-L/2*Math.sin(a),hy-L/2*Math.cos(a),P.mut,2); }
+    const X=330; let y=26; q.f.calc.ins.forEach(i=>{ D.text(c,plain(i.l)+' = '+fm(q.v[i.k])+' '+i.u.split(' ').pop(),X,y,P.ink,13,'left'); y+=20; });
+    D.text(c,({arc:'orange arc = distance along the rim',omega:'all points turn the same angle per second',v:'rim point (orange) outruns the inner point',alpha:'watch the spin speed change',a:'green arrow: acceleration at the rim',inertia:'same torque: far-out mass spins up slowly'})[m]||'',X,y+8,P.mut,12);
+    if(m==='alpha'||m==='a') D.text(c,'spin now: '+wv.toFixed(1)+' (screen units)',X,y+28,P.mut,12); };
+  SC.wrench=(c,q)=>{ const P=q.P,D=q.D,px=120,py=132,L=70+230*q.u.r,ex=px+L,th=q.v.th*Math.PI/180,FL=24+60*q.u.F,fx=Math.cos(th),fy=-Math.sin(th);
+    D.rr(c,px-8,py-7,L+14,14,7,D.alpha(P.a,.75)); D.poly(c,[0,1,2,3,4,5].map(k=>[px+11*Math.cos(k*Math.PI/3+q.t*0),py+11*Math.sin(k*Math.PI/3)]),P.ink);
+    D.line(c,ex,py,ex+fx*0,py-FL*Math.sin(th),P.c,2,[4,4]); D.arrow(c,ex,py,ex+FL*fx,py+FL*fy,P.e,4); D.text(c,'F',ex+FL*fx+10,py+FL*fy-4,P.e,14,'left',true);
+    c.strokeStyle=P.c; c.lineWidth=2; c.beginPath(); c.arc(ex,py,18,0,-th,true); c.stroke(); D.text(c,'θ',ex+24,py-12,P.c,13,'left',true);
+    const sw=5.6*Math.min(1,q.ff)+0.02; c.strokeStyle=P.b; c.lineWidth=4; c.beginPath(); c.arc(px,py,30,0.3,0.3-sw,true); c.stroke(); const ae=0.3-sw; D.arrow(c,px+30*Math.cos(ae+0.1),py+30*Math.sin(ae+0.1),px+30*Math.cos(ae)+6*Math.sin(ae),py+30*Math.sin(ae)-6*Math.cos(ae),P.b,3);
+    D.line(c,px,py+26,ex,py+26,P.mut,1.2,[5,4]); D.text(c,'r = '+fm(q.v.r)+' m',(px+ex)/2,py+40,P.mut,12,'center');
+    D.text(c,'orange ring = size of the torque',340,22,P.b,12,'left'); D.text(c,'dashed green = the part of F that turns the bolt',340,42,P.c,12,'left'); };
+  SC.seesaw=(c,q)=>{ const P=q.P,D=q.D,cx=320,cy=142,s=80,tl=0.13*Math.exp(-1.1*q.t)*Math.cos(5*q.t),co=Math.cos(tl),si=Math.sin(tl);
+    D.poly(c,[[cx,cy],[cx-16,cy+30],[cx+16,cy+30]],P.ink); const pt=d=>[cx+d*s*co,cy+d*s*si]; const a=pt(-3.1),b=pt(3.1); D.line(c,a[0],a[1],b[0],b[1],P.ink,6);
+    [[-q.v.r1,q.v.F1,P.a,'F₁'],[q.v.r2,q.o,P.b,'F₂']].forEach(k=>{ const p=pt(k[0]), z=14+34*Math.sqrt(Math.min(k[1],2000)/2000); D.rr(c,p[0]-z/2,p[1]-z-3,z,z,4,D.alpha(k[2],.85)); D.text(c,k[3]+' = '+fm(k[1])+' N',p[0],p[1]-z-16,k[2],13,'center',true); D.text(c,fm(Math.abs(k[0]))+' m',(p[0]+cx)/2,cy+44,P.mut,12,'center'); });
+    D.text(c,'turning left: '+fm(q.v.F1*q.v.r1)+' N·m',150,20,P.a,13,'center',true); D.text(c,'turning right: '+fm(q.o*q.v.r2)+' N·m',490,20,P.b,13,'center',true); D.text(c,'=',320,20,P.ink,16,'center',true); };
+  SC.cart=(c,q)=>{ const P=q.P,D=q.D,y=150,w=36+52*q.u.m,m=q.f.calc.mode; let x, pushing=false;
+    D.line(c,20,y+8,620,y+8,P.ink,2);
+    if(m==='p'){ x=40+((q.t*(30+260*q.u.v))%600); }
+    else{ const T=5.5,tt=q.t%T,du=0.4+1.4*q.u.t,vf=30+300*Math.min(1,q.ff),x0=70,t1=tt-0.6; x=t1<0?x0:t1<du?x0+0.5*vf/du*t1*t1:x0+0.5*vf*du+vf*(t1-du); pushing=t1>=0&&t1<du; if(x>640) x=640;
+      if(pushing){ const L=20+60*q.u.F; D.arrow(c,x-w/2-L-4,y-14,x-w/2-4,y-14,P.e,4); D.text(c,'F for Δt',x-w/2-L/2-4,y-34,P.e,12,'center',true); }
+      D.text(c,pushing?'pushing: momentum is growing':t1<0?'at rest':'coasting with the new momentum',320,22,P.mut,13,'center'); }
+    D.rr(c,x-w/2,y-28,w,28,5,D.alpha(P.a,.85)); D.dot(c,x-w/3,y+2,6,P.ink); D.dot(c,x+w/3,y+2,6,P.ink);
+    if(m==='p'){ const L=10+110*q.ff; D.arrow(c,x-w/2,y-46,x-w/2+L,y-46,P.c,4); D.text(c,'p = '+fm(q.o)+' kg·m/s',x-w/2,y-62,P.c,13,'left',true); D.text(c,'bigger cart = more mass · faster = more speed · arrow = momentum',320,22,P.mut,12,'center'); } };
+  SC.collide=(c,q)=>{ const P=q.P,D=q.D,y=140,xc=320,rec=q.f.calc.mode==='recoil',T=5.2,tt=q.t%T,tc=rec?1:2,k=rec?16:20,wA=34+50*q.u.mA,wB=34+50*q.u.mB;
+    const vA0=rec?0:q.v.vA,vB0=rec?0:q.v.vB,vA1=rec?q.o:q.o,vB1=rec?q.v.vB:q.o, never=!rec&&q.v.vA<=q.v.vB; let eA,eB,va,vb;
+    if(never){ eA=200; eB=440; va=vA0; vb=vB0; D.text(c,'A is not faster than B, so A never catches B. Raise v_A or make v_B negative.',320,22,P.e,12,'center'); }
+    else if(tt<tc){ eA=xc+vA0*k*(tt-tc); eB=xc+vB0*k*(tt-tc); va=vA0; vb=vB0; D.text(c,rec?'before: both at rest, total momentum = 0':'before the collision',320,22,P.mut,13,'center'); }
+    else{ eA=xc+vA1*k*(tt-tc); eB=xc+vB1*k*(tt-tc); va=vA1; vb=vB1; D.text(c,rec?'after the push: opposite directions, total still 0':'after: stuck together, same total momentum',320,22,P.mut,13,'center'); }
+    D.line(c,10,y+8,630,y+8,P.ink,2); D.rr(c,eA-wA,y-26,wA,26,5,D.alpha(P.a,.85)); D.rr(c,eB,y-26,wB,26,5,D.alpha(P.b,.85)); D.text(c,'A',eA-wA/2,y-13,'#fff',13,'center',true); D.text(c,'B',eB+wB/2,y-13,'#fff',13,'center',true);
+    [[eA-wA/2,va,P.a],[eB+wB/2,vb,P.b]].forEach(z=>{ if(Math.abs(z[1])>0.02){ D.arrow(c,z[0],y-42,z[0]+z[1]*9,y-42,z[2],3); D.text(c,fm(z[1])+' m/s',z[0]+z[1]*4.5,y-56,z[2],12,'center',true); } }); };
+  SC.skater=(c,q)=>{ const P=q.P,D=q.D; [[170,q.v.Ii,q.v.wi,'before',P.a],[470,q.v.If,q.o,'after',P.b]].forEach(z=>{ const cx=z[0],cy=100,R=14+58*Math.sqrt(z[1]/8),a=q.t*Math.min(9,0.55*z[2]), dx=R*Math.cos(a), dy=R*Math.sin(a);
+      c.strokeStyle=P.line; c.lineWidth=1; c.setLineDash([4,4]); c.beginPath(); c.arc(cx,cy,R,0,7); c.stroke(); c.setLineDash([]);
+      D.line(c,cx-dx,cy+dy,cx+dx,cy-dy,z[4],4); D.dot(c,cx+dx,cy-dy,9,z[4]); D.dot(c,cx-dx,cy+dy,9,z[4]); D.dot(c,cx,cy,6,P.ink);
+      D.text(c,z[3]+': I = '+fm(z[1])+', ω = '+fm(z[2])+' rad/s',cx,20,z[4],13,'center',true); });
+    D.text(c,'I × ω is the same',320,100,P.mut,12,'center'); D.text(c,'on both sides',320,116,P.mut,12,'center'); };
+  SH.fscene=function(c,f,raw,t){ const P=SH.pal(),D=SH.draw,cal=f.calc,v={},u={}; cal.ins.forEach(i=>{ const r=raw[i.k]!=null?raw[i.k]:i.val; v[i.k]=r*(i.mul||1); u[i.k]=(r-i.min)/(i.max-i.min); });
+    const o=cal.fn(v), lo=cal.rng[0], hi=cal.rng[1], ff=Math.max(0,Math.min(1,cal.olog?(Math.log10(Math.max(o,1e-30))-lo)/(hi-lo):lo<0?Math.abs(o)/hi:(o-lo)/(hi-lo)));
+    c.clearRect(0,0,640,230); c.lineJoin='round'; c.lineCap='round'; (SC[cal.sc]||SC.cart)(c,{P,D,f,v,u,o,ff,t});
+    D.rr(c,10,196,620,26,6,D.alpha(P.line,.5)); D.text(c,plain(cal.ol)+' = '+fm(o)+' '+cal.ou,22,209,P.ink,14,'left',true);
+    const bx=300,bw=310; D.rr(c,bx,203,bw,12,6,D.alpha(P.mut,.25)); if(lo<0&&!cal.olog){ const h=bw/2*Math.min(1,Math.abs(o)/hi); D.rr(c,o<0?bx+bw/2-h:bx+bw/2,203,Math.max(h,2),12,6,o<0?P.e:P.c); D.line(c,bx+bw/2,199,bx+bw/2,219,P.ink,1.5); } else D.rr(c,bx,203,Math.max(4,bw*ff),12,6,P.c);
+    return o; };
+
+  A.p_formula=function(host){
+    const S=SH.stage(host,'Formula lab: choose a formula, move the sliders, watch what changes',{dom:true}); const F=SH.formulas||[];
+    const sel=S.select('Formula',F.map((f,i)=>(i+1)+'. '+f.mod+' · '+f.n)); let all=false, raw={}, t0=performance.now(), cv=null, ctx=null, vis=true;
+    const go=d=>{ sel.v=(sel.v+d+F.length)%F.length; const e=S.body.parentNode.querySelector('.ctl select'); if(e) e.value=sel.v; all=false; show(); };
+    S.button('◀ Back',()=>go(-1)); S.button('Next formula ▶',()=>go(1),true); const bA=S.button('Show all 21 as a table',()=>{ all=!all; show(); });
+    sel.on=()=>{ all=false; show(); };
+    { const bx=S.body.parentNode, ct=bx.querySelector('.ctl'), cp=bx.querySelector('.cap'); bx.insertBefore(ct,S.body); bx.insertBefore(cp,S.body); ct.style.borderTop='0'; cp.style.borderBottom='1px solid var(--line)'; }
+    S.fset=(i,r)=>{ sel.v=i; all=false; show(); if(r) Object.assign(raw,r); result(); };   // used by the study-guide builder
+    S.fshot=t=>{ SH.fscene(ctx,F[sel.v],raw,t); return cv.toDataURL('image/png'); };
+    function result(){ const f=F[sel.v], cal=f.calc, v={}; cal.ins.forEach(i=>{ v[i.k]=raw[i.k]*(i.mul||1); }); const o=cal.fn(v), ex=cal.more?cal.more(v):{};
+      let h=cal.tpl.replace(/\{(\w+)\}/g,(m,k)=>k==='out'?fm(o):v[k]!=null?fm(v[k]):ex[k]!=null?fm(ex[k]):m); if(cal.post) h+=cal.post(o);
+      const r=S.body.querySelector('.fres'); if(r) r.innerHTML=h; S.body.querySelectorAll('.fsl output').forEach(e=>{ const i=cal.ins.find(x=>x.k===e.getAttribute('data-k')); e.textContent=fm(raw[i.k]*(i.mul||1))+' '+i.u.split(' ').pop(); }); }
+    S.body.addEventListener('input',e=>{ const k=e.target.getAttribute&&e.target.getAttribute('data-k'); if(!k) return; raw[k]=+e.target.value; t0=performance.now(); result(); });
+    function show(){ if(!F.length){ S.body.textContent='Formulas not loaded.'; return; } bA.className=all?'pri':''; bA.textContent=all?'Back to one formula':'Show all 21 as a table'; S.body.className='dom';
+      if(all){ cv=null; S.body.innerHTML='<table class="t fall"><tr><th>#</th><th>Formula</th><th>Use it when</th><th>Words in the question</th></tr>'+F.map((f,i)=>'<tr><td>'+(i+1)+'</td><td><b>'+f.n+'</b><br><span class="f fm">'+f.f+'</span><br><span class="kd">'+f.mod+'</span></td><td>'+f.when+'</td><td>'+f.cue+'</td></tr>').join('')+'</table>';
+        S.cap('All 21 formulas. Cover the second column and try to write each formula from its name.'); return; }
+      const f=F[sel.v], cal=f.calc; raw={}; cal.ins.forEach(i=>{ raw[i.k]=i.val; }); t0=performance.now();
+      S.body.innerHTML='<div class="fbig"><span class="kd">'+f.mod+' · formula '+(sel.v+1)+' of '+F.length+'</span><b>'+f.n+'</b><span class="f fm">'+f.f+'</span></div><p class="fv">'+f.vars+'</p>'+
+        '<canvas width="1280" height="460" role="img" aria-label="'+f.n+' simulation"></canvas><div class="fl"><div class="flL"><div class="fsl">'+cal.ins.map(i=>'<label><span>'+i.l+'</span><input type="range" data-k="'+i.k+'" min="'+i.min+'" max="'+i.max+'" step="'+i.step+'" value="'+i.val+'"><output data-k="'+i.k+'"></output></label>').join('')+'</div>'+
+        '<div class="fres"></div><ul class="fprop">'+cal.prop.map(p=>'<li>'+p+'</li>').join('')+'</ul><p class="fsee">Full animation for this idea: <a href="#'+f.les+'">go to the lesson</a></p></div>'+
+        '<div class="flR"><p><b>Use it when:</b> '+f.when+'</p><p><b>Words that point to it:</b> '+f.cue+'</p><p><b>In plain words:</b> '+f.plain+'</p><p><b>How to use it</b></p><ol>'+f.how.map(h=>'<li>'+h+'</li>').join('')+'</ol>'+
+        '<div class="ftrap"><b>Watch out</b><ul>'+f.trap.map(h=>'<li>'+h+'</li>').join('')+'</ul></div><p class="hk"><b>Remember:</b> '+f.hook+'</p>'+
+        '<p><b>Three worked examples</b> (try each one first, then open it)</p>'+f.ex.map((e,j)=>'<details class="fex"><summary><b>'+(j+1)+'.</b> '+e.q+'</summary><ol>'+e.s.map(x=>'<li>'+x+'</li>').join('')+'</ol><p class="fans">'+e.a+'</p></details>').join('')+'</div></div>';
+      cv=S.body.querySelector('canvas'); ctx=cv.getContext('2d'); ctx.setTransform(2,0,0,2,0,0); result();
+      S.cap('Move a slider: the numbers go into the formula underneath and the picture reacts. The green bar shows how big the answer is.'); }
+    if('IntersectionObserver' in window) new IntersectionObserver(es=>{ vis=es[0].isIntersecting; },{threshold:.02}).observe(S.body);
+    (function tick(now){ if(!S.body.isConnected) return; if(cv&&!all&&vis&&!document.hidden&&!S.filming) SH.fscene(ctx,F[sel.v],raw,((now||performance.now())-t0)/1000); requestAnimationFrame(tick); })();
+    show();
+  };
 })();
