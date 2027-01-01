@@ -97,4 +97,14 @@ SH.lessons.physics=[
   {q:'“Two carts collide and stick together.” Which formula, and what is the first thing to write?',s:['A collision with no outside force: <b>conservation of momentum</b>.','First write the total momentum before, with signs: m<sub>A</sub>v<sub>A</sub> + m<sub>B</sub>v<sub>B</sub>.','They stick, so after the collision it is (m<sub>A</sub> + m<sub>B</sub>) v<sub>f</sub>.']}],
  mis:['Starting to calculate before listing the givens. Half the marks are lost by choosing the wrong formula.','Putting numbers in before converting units.','Forgetting that r in the gravity formulas is measured from the <b>centre</b> of the planet.','Dropping minus signs in momentum problems.'],
  hook:'List → convert → choose → rearrange → check.'}
+,
+{id:'pf2',t:'Formula guide: purpose, when to use it, what you get',pg:'Modules 7, 8 and 9 · 21 formulas · one medium question each, fully explained',anims:['p_fguide'],
+ big:'Before you use a formula, you should be able to answer three questions about it: <b>What is it for? When do I use it? What will it give me?</b>',
+ why:'<p>A formula is a tool, like a key. Knowing what a key looks like is not enough; you need to know which door it opens. For each of the 21 formulas this section answers the three questions in plain words, then gives one medium-level exam question. The solution is written in two columns: <b>what we do</b> and <b>why we do it</b>, so you can follow the thinking and not only the arithmetic.</p><p>Use it together with the <a href="#pf1">formula lab</a>, where you can move sliders and see each formula react.</p>',
+ keys:['<b>What is it for?</b> The job of the formula in one sentence.','<b>When do we use it?</b> The kind of situation and the numbers you must already have.','<b>What do we get?</b> The quantity that comes out, with its unit. If your answer has a different unit, you used the wrong formula.',
+  'Cover the solution, try the question on paper, then open it and compare step by step.','Read the “Does it make sense?” line. Checking the size and sign of an answer catches most mistakes.'],
+ ex:[{q:'A question gives a mass in kg and a velocity in m/s and asks for “momentum”. Answer the three questions.',s:['<b>For:</b> measuring the amount of motion.','<b>When:</b> one object, its mass and its velocity are known.','<b>Get:</b> p in kg·m/s, from p = m v.']},
+  {q:'You calculate an orbital period and your answer comes out in m/s. What does that tell you?',s:['A period is a time, so it must be in seconds.','m/s is a speed, so you used v = √(G m / r) instead of T = 2π √(r³ / (G m)).']}],
+ mis:['Choosing a formula because it “looks familiar”, without checking that you have its inputs.','Ignoring the unit of the answer. The unit is a free check.','Reading a solution without trying the question first. You learn far more by attempting it.'],
+ hook:'For every formula: what for, when, what do I get.'}
 ];

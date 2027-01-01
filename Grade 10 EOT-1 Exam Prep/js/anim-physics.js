@@ -292,4 +292,19 @@
     (function tick(now){ if(!S.body.isConnected) return; if(cv&&!all&&vis&&!document.hidden&&!S.filming) SH.fscene(ctx,F[sel.v],raw,((now||performance.now())-t0)/1000); requestAnimationFrame(tick); })();
     show();
   };
+  /* ---------- Formula guide: purpose, when, what you get, one medium question each ---------- */
+  A.p_fguide=function(host){
+    const S=SH.stage(host,'Formula guide: what each formula is for, and one medium question with a full explanation',{dom:true}); const F=SH.formulas||[], Gd=SH.fguide||{};
+    const sel=S.select('Show',['All 21 formulas','Module 7 · Gravitation (6)','Module 8 · Rotational motion (9)','Module 9 · Momentum (6)']); let open=false;
+    const bO=S.button('Show all solutions',()=>{ open=!open; S.body.querySelectorAll('details.fgs').forEach(d=>{ d.open=open; }); bO.textContent=open?'Hide all solutions':'Show all solutions'; bO.className=open?'pri':''; },true);
+    { const bx=S.body.parentNode, ct=bx.querySelector('.ctl'), cp=bx.querySelector('.cap'); bx.insertBefore(ct,S.body); bx.insertBefore(cp,S.body); ct.style.borderTop='0'; cp.style.borderBottom='1px solid var(--line)'; }
+    function show(){ if(!F.length){ S.body.textContent='Formulas not loaded.'; return; } const m=['','M7','M8','M9'][sel.v]; open=false; bO.textContent='Show all solutions'; bO.className='pri'; S.body.className='dom';
+      S.body.innerHTML=F.map((f,i)=>{ const g=Gd[f.id]; if(!g||(m&&f.mod.indexOf(m)!==0)) return ''; return '<article class="fg"><header><span class="fgn">'+(i+1)+'</span><div><b>'+f.n+'</b><span class="kd">'+f.mod+'</span></div><span class="f fm">'+f.f+'</span></header>'+
+        '<div class="fg3"><div class="fgp"><h4>What is it for?</h4><p>'+g.purpose+'</p></div><div class="fgw"><h4>When do we use it?</h4><p>'+f.when+'</p></div><div class="fgg"><h4>What do we get?</h4><p>'+g.get+'</p></div></div>'+
+        '<p class="fv">'+f.vars+'</p><div class="fgq"><span class="lvm">Medium question</span> '+g.q+'</div>'+
+        '<details class="fgs"><summary>Show the solution, step by step</summary><table class="t"><tr><th>Step</th><th>What we do</th><th>Why we do it</th></tr>'+g.steps.map((st,j)=>'<tr><td>'+(j+1)+'</td><td>'+st[0]+'</td><td>'+st[1]+'</td></tr>').join('')+'</table>'+
+        '<p class="fans">Answer: '+g.a+'</p><p class="fgc"><b>Does it make sense?</b> '+g.chk+'</p></details></article>'; }).join('');
+      S.cap('For each formula: read the three boxes, try the question on paper, then open the solution. The right-hand column of every solution explains why each step is done.'); }
+    sel.on=show; show();
+  };
 })();
