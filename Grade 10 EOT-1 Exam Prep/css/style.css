@@ -200,7 +200,7 @@ button.rv.pri{background:var(--acc);color:#fff;border-color:var(--acc);padding:5
 
 /* ---- physics: formula guide cards ---- */
 .fg{border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:0 0 14px}
-.fg>header{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px}.fg>header div{display:flex;flex-direction:column}.fg>header .fm{margin-left:auto;font-size:1.25rem!important;background:color-mix(in srgb,var(--c4) 14%,transparent);border-radius:8px;padding:2px 12px}
+.fg>header{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px}.fg>header div{display:flex;flex-direction:column}.fg>header .fm{margin-left:auto;font-size:1.12rem!important;max-width:100%;background:color-mix(in srgb,var(--c4) 14%,transparent);border-radius:8px;padding:2px 12px}
 .fgn{display:inline-grid;place-items:center;min-width:30px;height:30px;border-radius:8px;background:var(--acc);color:#fff;font-weight:700}
 .fg3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.fg3>div{border-radius:8px;padding:8px 10px;border-left:4px solid var(--c1);background:color-mix(in srgb,var(--c1) 8%,transparent)}
 .fg3 .fgw{border-left-color:var(--c4);background:color-mix(in srgb,var(--c4) 10%,transparent)}.fg3 .fgg{border-left-color:var(--c3);background:color-mix(in srgb,var(--c3) 10%,transparent)}
@@ -210,3 +210,6 @@ button.rv.pri{background:var(--acc);color:#fff;border-color:var(--acc);padding:5
 .fgs summary{cursor:pointer;font-weight:600;color:var(--acc)}.fgs table.t{margin-top:8px;font-size:.92rem}.fgs td:first-child{width:2.2em;text-align:center;color:var(--mut)}.fgs td:nth-child(2){width:48%}.fgs td:nth-child(3){color:var(--mut)}
 .fgc{margin:4px 0 0;font-size:.93rem}
 @media (max-width:760px){.fg3{grid-template-columns:minmax(0,1fr)}.fg>header .fm{margin-left:0}}
+.fg{min-width:0;overflow-wrap:anywhere}.fg>header>*{min-width:0}.fg>header .fm{white-space:normal!important}
+@media (max-width:760px){.fg>header .fm{flex-basis:100%}}
+@media (max-width:620px){.f{white-space:normal!important;overflow-wrap:anywhere}}

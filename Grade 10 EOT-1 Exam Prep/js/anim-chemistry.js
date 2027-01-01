@@ -154,4 +154,19 @@
       S.cap('<b>Percent yield = (actual yield ÷ theoretical yield) × 100.</b> The theoretical yield is the maximum from the stoichiometry; the actual yield is what you really collect.'+(ac.v>th.v?' <i>(An actual yield above the theoretical is impossible for a pure, dry product, so the bar stops at 100%.)</i>':'')+
         '<br>It is usually under 100% because the reaction does not finish, side reactions use up reactants, or product is lost on glassware and filter paper.'); });
   };
+  /* ---------- Formula guide: purpose, when, what you get, one medium question each ---------- */
+  A.c_fguide=function(host){
+    const S=SH.stage(host,'Formula guide: what each formula is for, and one medium question with a full explanation',{dom:true}); const F=SH.cguide||[];
+    const n9=F.filter(g=>g.mod.indexOf('M9')===0).length, sel=S.select('Show',['All '+F.length+' formulas and methods','Module 9 · The Mole ('+n9+')','Module 10 · Stoichiometry ('+(F.length-n9)+')']); let open=false;
+    const bO=S.button('Show all solutions',()=>{ open=!open; S.body.querySelectorAll('details.fgs').forEach(d=>{ d.open=open; }); bO.textContent=open?'Hide all solutions':'Show all solutions'; },true);
+    { const bx=S.body.parentNode, ct=bx.querySelector('.ctl'), cp=bx.querySelector('.cap'); bx.insertBefore(ct,S.body); bx.insertBefore(cp,S.body); ct.style.borderTop='0'; cp.style.borderBottom='1px solid var(--line)'; }
+    function show(){ if(!F.length){ S.body.textContent='Formula guide not loaded.'; return; } const m=['','M9','M10'][sel.v]; open=false; bO.textContent='Show all solutions'; S.body.className='dom';
+      S.body.innerHTML='<p class="fv" style="margin:0 0 10px"><b>Data for every question:</b> '+SH.cmasses+'</p>'+F.map((g,i)=>{ if(m&&g.mod.indexOf(m+' ')!==0) return ''; return '<article class="fg"><header><span class="fgn">'+(i+1)+'</span><div><b>'+g.n+'</b><span class="kd">'+g.mod+'</span></div><span class="f fm">'+g.f+'</span></header>'+
+        '<div class="fg3"><div class="fgp"><h4>What is it for?</h4><p>'+g.purpose+'</p></div><div class="fgw"><h4>When do we use it?</h4><p>'+g.when+'</p></div><div class="fgg"><h4>What do we get?</h4><p>'+g.get+'</p></div></div>'+
+        '<p class="fv">'+g.vars+'</p><div class="fgq"><span class="lvm">Medium question</span> '+g.q+'</div>'+
+        '<details class="fgs"><summary>Show the solution, step by step</summary><table class="t"><tr><th>Step</th><th>What we do</th><th>Why we do it</th></tr>'+g.steps.map((st,j)=>'<tr><td>'+(j+1)+'</td><td>'+st[0]+'</td><td>'+st[1]+'</td></tr>').join('')+'</table>'+
+        '<p class="fans">Answer: '+g.a+'</p><p class="fgc"><b>Does it make sense?</b> '+g.chk+'</p></details></article>'; }).join('');
+      S.cap('For each formula: read the three boxes, try the question on paper, then open the solution. The right-hand column of every solution explains why each step is done.'); }
+    sel.on=show; show();
+  };
 })();
